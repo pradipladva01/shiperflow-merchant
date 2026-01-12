@@ -1,0 +1,825 @@
+@import '../utils/variables';
+
+
+.reports-analytics {
+    .card_bottom {
+        .comparison_badge {
+            display: flex;
+            align-items: center;
+            gap: $spacing-sm;
+            margin-top: $spacing-sm;
+
+            .trend_up,
+            .trend_down {
+                font-size: $font-sm;
+                font-weight: $font-semibold;
+            }
+
+            .trend_up {
+                color: $success-color;
+            }
+
+            .trend_down {
+                color: $error-color;
+            }
+
+            .percentage {
+                background-color: $gray-800;
+                color: $bg-primary;
+                padding: $spacing-xs $spacing-md;
+                border-radius: $radius-xl;
+                font-size: $font-xs;
+                font-weight: $font-medium;
+            }
+
+            &.refund .percentage {
+                background-color: $error-color;
+            }
+
+            .vs_text {
+                color: $text-muted;
+                font-size: $font-xs;
+                font-weight: $font-medium;
+            }
+        }
+    }
+
+    .filters-section {
+        background: $bg-primary;
+        border: 1px solid $border-light;
+        border-radius: $radius-lg;
+        padding: $spacing-lg;
+        margin-top: $spacing-lg;
+
+        .main-filters {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+
+            .filter_buttons {
+                display: flex;
+                align-items: flex-end;
+                gap: 8px;
+            }
+        }
+    }
+
+    .settlement_container {
+        margin-top: $spacing-lg;
+
+        .section_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            h3 {
+                margin: 0;
+                font-size: $font-xl;
+                font-weight: $font-semibold;
+                color: $text-primary;
+            }
+
+            .download-report-btn {
+                display: flex;
+                align-items: center;
+                gap: $spacing-sm;
+                padding: $spacing-sm $spacing-md;
+                background: $primary-color;
+                color: $bg-primary;
+                border: none;
+                border-radius: $radius-md;
+                font-weight: $font-medium;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: darken($primary-color, 10%);
+                }
+            }
+        }
+
+        .settlement_table_wrapper {
+            overflow-x: auto;
+        }
+
+        .settlement_table {
+            width: 100%;
+            border-collapse: collapse;
+
+            thead {
+                background: $gray-50;
+
+                th {
+                    padding: $spacing-md $spacing-lg;
+                    text-align: left;
+                    font-weight: $font-semibold;
+                    color: $text-primary;
+                    border-bottom: 1px solid $border-light;
+                    font-size: $font-sm;
+                }
+            }
+        }
+
+        .settlement-row {
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            border-bottom: 1px solid $border-light;
+
+            &:hover {
+                background: $gray-50;
+            }
+
+            td {
+                padding: $spacing-md $spacing-lg;
+                font-size: $font-sm;
+
+                &.date-cell {
+                    .date-content {
+                        display: flex;
+                        align-items: center;
+                        gap: $spacing-sm;
+
+                        .expand-icon {
+                            color: $text-muted;
+                            transition: transform 0.2s ease;
+                        }
+                    }
+                }
+
+                &.gross-sales {
+                    font-weight: $font-medium;
+                    color: $text-primary;
+                }
+
+                &.commission {
+                    color: #dc2626; // Red color for commission
+                    font-weight: $font-medium;
+                }
+
+                &.tcs {
+                    color: #ea580c; // Orange color for TCS
+                    font-weight: $font-medium;
+                }
+
+                &.tds {
+                    color: #ea580c; // Orange color for TDS
+                    font-weight: $font-medium;
+                }
+
+                &.net-payout {
+                    color: #16a34a; // Green color for net payout
+                    font-weight: $font-semibold;
+                }
+            }
+        }
+
+        .settlement-details-row {
+            background: $gray-50;
+
+            td {
+                padding: 0;
+                border: none;
+
+                .settlement-details {
+                    padding: $spacing-lg;
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                    gap: $spacing-md;
+
+                    .detail-item {
+                        display: flex;
+                        flex-direction: column;
+                        gap: $spacing-xs;
+
+                        .detail-label {
+                            font-size: $font-xs;
+                            color: $text-muted;
+                            font-weight: $font-medium;
+                            text-transform: uppercase;
+                            letter-spacing: 0.5px;
+                        }
+
+                        .detail-value {
+                            font-size: $font-sm;
+                            color: $text-primary;
+                            font-weight: $font-medium;
+                        }
+                    }
+                }
+            }
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: $spacing-xs $spacing-sm;
+            border-radius: $radius-sm;
+            font-size: $font-xs;
+            font-weight: $font-medium;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+
+            &.status-paid {
+                background: #dcfce7;
+                color: #166534;
+            }
+
+            &.status-processing {
+                background: #dbeafe;
+                color: #1e40af;
+            }
+
+            &.status-pending {
+                background: #fef3c7;
+                color: #92400e;
+            }
+
+            &.status-default {
+                background: $gray-200;
+                color: $text-muted;
+            }
+        }
+    }
+
+    .product_performance_container {
+        margin-top: $spacing-lg;
+
+        .table-responsive {
+            .order_table {
+                th {
+                    text-align: center;
+                }
+            }
+        }
+
+        .section_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            h3 {
+                margin: 0;
+                font-size: $font-xl;
+                font-weight: $font-semibold;
+                color: $text-primary;
+            }
+
+            .download-report-btn {
+                display: flex;
+                align-items: center;
+                gap: $spacing-sm;
+                padding: $spacing-sm $spacing-md;
+                background: $primary-color;
+                color: $bg-primary;
+                border: none;
+                border-radius: $radius-md;
+                font-weight: $font-medium;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: darken($primary-color, 10%);
+                }
+            }
+        }
+
+        .product-row {
+            transition: background-color 0.2s ease;
+            border-bottom: 1px solid $border-light;
+
+            &:hover {
+                background: $gray-50;
+            }
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            td {
+                padding: $spacing-lg;
+                font-size: $font-sm;
+                vertical-align: middle;
+                text-align: center;
+
+                &.product-info {
+                    .product-content {
+                        display: flex;
+                        align-items: start;
+                        gap: $spacing-sm;
+
+                        .product-name {
+                            font-weight: $font-semibold;
+                            color: $text-primary;
+                            font-size: $font-sm;
+                            display: flex;
+                            gap: $spacing-sm;
+
+                            .product-badges {
+                                display: flex;
+                                gap: $spacing-sm;
+                                flex-wrap: wrap;
+
+                                .badge {
+                                    padding: 2px $spacing-xs;
+                                    border-radius: $radius-sm;
+                                    font-size: $font-xs;
+                                    font-weight: $font-medium;
+                                    text-transform: uppercase;
+                                    letter-spacing: 0.5px;
+
+                                    &.bestseller {
+                                        background: #fef3c7;
+                                        color: #92400e;
+                                    }
+
+                                    &.high-returns {
+                                        background: #fecaca;
+                                        color: #dc2626;
+                                    }
+                                }
+                            }
+                        }
+
+                        .product-category {
+                           
+                        }
+                    }
+                }
+
+                &.orders {
+                    font-weight: $font-semibold;
+                    color: $text-primary;
+                    text-align: center;
+                }
+
+                &.revenue {
+                    font-weight: $font-semibold;
+                    color: $text-primary;
+                    font-size: $font-sm;
+                }
+
+                &.returns {
+                    color: $text-primary;
+                    text-align: center;
+                }
+
+                &.return-percentage {
+                    font-weight: $font-semibold;
+                    text-align: center;
+
+                    &.return-high {
+                        color: #dc2626;
+                    }
+
+                    &.return-low {
+                        color: #16a34a;
+                    }
+                }
+
+                &.rating {
+                    .rating-content {
+                        display: flex;
+                        align-items: center;
+                        gap: $spacing-xs;
+                        justify-content: center;
+
+                        .star {
+                            color: #fbbf24;
+                            font-size: $font-sm;
+                        }
+
+                        .rating-value {
+                            font-weight: $font-medium;
+                            color: $text-primary;
+                        }
+                    }
+                }
+
+                &.stock-status {
+                    .stock-progress {
+                        display: flex;
+                        align-items: center;
+                        gap: $spacing-sm;
+
+                        .progress-bar {
+                            width: 100%;
+                            height: 6px;
+                            background: $gray-200;
+                            border-radius: $radius-sm;
+                            overflow: hidden;
+
+                            .progress-fill {
+                                height: 100%;
+                                border-radius: $radius-sm;
+                                transition: width 0.3s ease;
+                            }
+                        }
+
+                        .stock-count {
+                            font-size: $font-xs;
+                            color: $text-muted;
+                            font-weight: $font-medium;
+                            text-align: center;
+                        }
+                    }
+                }
+            }
+        }
+
+        .action-btn {
+            padding: $spacing-xs $spacing-sm;
+            font-size: $font-xs;
+            font-weight: $font-medium;
+            border: 1px solid $border-light;
+            border-radius: $radius-sm;
+            background: $bg-primary;
+            color: $text-primary;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: $gray-50;
+                border-color: $primary-color;
+            }
+        }
+    }
+
+    // Restock Modal Styles
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        padding: $spacing-lg;
+    }
+
+    .restock-modal {
+        background: $bg-primary;
+        border-radius: $radius-lg;
+        width: 100%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: $spacing-lg;
+            border-bottom: 1px solid $border-light;
+
+            .modal-title {
+                display: flex;
+                align-items: center;
+                gap: $spacing-sm;
+
+                h3 {
+                    margin: 0;
+                    font-size: $font-lg;
+                    font-weight: $font-semibold;
+                    color: $text-primary;
+                }
+            }
+
+            .close-btn {
+                background: none;
+                border: none;
+                color: $text-muted;
+                cursor: pointer;
+                padding: $spacing-xs;
+                border-radius: $radius-sm;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $gray-100;
+                    color: $text-primary;
+                }
+            }
+        }
+
+        .modal-body {
+            padding: $spacing-lg;
+
+            .form-group {
+                margin-bottom: $spacing-lg;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+                label {
+                    display: block;
+                    margin-bottom: $spacing-sm;
+                    font-weight: $font-medium;
+                    color: $text-primary;
+                    font-size: $font-sm;
+                }
+
+                .readonly-input {
+                    width: 100%;
+                    padding: $spacing-sm $spacing-md;
+                    border: 1px solid $border-light;
+                    border-radius: $radius-md;
+                    background: $gray-50;
+                    color: $text-muted;
+                    font-size: $font-sm;
+                    cursor: not-allowed;
+                }
+
+                .quantity-input {
+                    width: 100%;
+                    padding: $spacing-sm $spacing-md;
+                    border: 1px solid $border-light;
+                    border-radius: $radius-md;
+                    font-size: $font-sm;
+                    transition: border-color 0.2s ease;
+
+                    &:focus {
+                        outline: none;
+                        border-color: $primary-color;
+                        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+                    }
+
+                    &::-webkit-outer-spin-button,
+                    &::-webkit-inner-spin-button {
+                        -webkit-appearance: none;
+                        margin: 0;
+                    }
+
+                    &[type=number] {
+                        -moz-appearance: textfield;
+                        appearance: textfield;
+                    }
+                }
+
+                .stock-display {
+                    display: flex;
+                    align-items: center;
+                    gap: $spacing-sm;
+
+                    .stock-value {
+                        font-weight: $font-semibold;
+                        color: $text-primary;
+                        font-size: $font-lg;
+                    }
+
+                    .stock-badge {
+                        padding: $spacing-xs $spacing-sm;
+                        border-radius: $radius-sm;
+                        font-size: $font-xs;
+                        font-weight: $font-medium;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+
+                        &.stock-in {
+                            background: #dcfce7;
+                            color: #166534;
+                        }
+
+                        &.stock-medium {
+                            background: #fef3c7;
+                            color: #92400e;
+                        }
+
+                        &.stock-low {
+                            background: #fed7aa;
+                            color: #c2410c;
+                        }
+
+                        &.stock-out {
+                            background: #fecaca;
+                            color: #dc2626;
+                        }
+                    }
+                }
+            }
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: $spacing-sm;
+            padding: $spacing-lg;
+            border-top: 1px solid $border-light;
+
+            .cancel-btn {
+                padding: $spacing-sm $spacing-lg;
+                border: 1px solid $border-light;
+                background: $bg-primary;
+                color: $text-primary;
+                border-radius: $radius-md;
+                font-weight: $font-medium;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $gray-50;
+                    border-color: $text-muted;
+                }
+            }
+
+            .restock-btn {
+                display: flex;
+                align-items: center;
+                gap: $spacing-xs;
+                padding: $spacing-sm $spacing-lg;
+                background: $primary-color;
+                color: $bg-primary;
+                border: none;
+                border-radius: $radius-md;
+                font-weight: $font-medium;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: darken($primary-color, 10%);
+                }
+            }
+        }
+    }
+
+    // Sales Analytics Section
+    .sales_analytics_container {
+        margin-top: $spacing-xl;
+
+        .section_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: $spacing-lg;
+
+            h3 {
+                color: $text-primary;
+                font-size: $font-xl;
+                font-weight: $font-semibold;
+                margin: 0;
+            }
+        }
+
+        .charts_section {
+            .chart_row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: $spacing-lg;
+                margin-bottom: $spacing-lg;
+
+                .revenue_all_time {
+                    background: $bg-primary;
+                    border: 1px solid $border-light;
+                    border-radius: $radius-lg;
+                    padding: $spacing-lg;
+
+                    .top_bar {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: $spacing-lg;
+
+                        .dropdown_main {
+                            position: relative;
+
+                            .revenue_all_time_btn {
+                                width: 40px;
+                                min-width: auto;
+                                height: 40px;
+                                border-radius: 10px;
+                                background-color: #f3f5f7;
+                            }
+
+                            .dropdown_menu {
+                                position: absolute;
+                                top: 100%;
+                                right: 0;
+                                border: 1px solid #e7eaee;
+                                background-color: white;
+                                border-radius: 10px;
+                                padding: 10px;
+                                min-width: 150px;
+                                z-index: 1;
+
+                                .dropdown_item {
+                                    padding: 10px;
+                                    border-radius: 10px;
+                                    background-color: #fff;
+                                    border: none;
+                                    color: var(--black-950);
+                                    cursor: pointer;
+                                    width: 100%;
+                                    text-align: left;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                @media (max-width: 768px) {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .chart_container {
+                background: $bg-primary;
+                border: 1px solid $border-light;
+                border-radius: $radius-lg;
+                padding: $spacing-lg;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+                
+
+                .chart_header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: $spacing-lg;
+
+                    h4 {
+                        color: $text-primary;
+                        font-size: $font-lg;
+                        font-weight: $font-semibold;
+                        margin: 0;
+                    }
+
+                    .chart_controls {
+                        display: flex;
+                        gap: $spacing-xs;
+
+                        .chart_btn {
+                            padding: $spacing-xs $spacing-md;
+                            border: 1px solid $border-light;
+                            background: $bg-primary;
+                            color: $text-muted;
+                            border-radius: $radius-md;
+                            font-size: $font-sm;
+                            font-weight: $font-medium;
+                            cursor: pointer;
+                            transition: all 0.2s ease;
+
+                            &:hover {
+                                background: $gray-50;
+                                border-color: $text-muted;
+                            }
+
+                            &.active {
+                                background: $primary-color;
+                                color: $bg-primary;
+                                border-color: $primary-color;
+
+                                &:hover {
+                                    background: darken($primary-color, 10%);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .chart_wrapper {
+                    width: 100%;
+                    min-height: 350px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+            }
+        }
+    }
+
+}
+
+@media (max-width: 576px) {
+    .reports-analytics .filters-section .main-filters {
+        gap: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    
+    .reports-analytics .filters-section {
+        background: #ffffff00;
+        border: 1px solid #f3f4f600;
+        padding: 0;
+    }
+}
+
+@media (max-width: 428px) {
+    .reports-analytics .settlement_container .section_header {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .reports-analytics .product_performance_container .section_header {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+
+}

@@ -1,0 +1,680 @@
+// ===========================================
+// Vendor Find Advisor Page Styles
+// ===========================================
+
+.vendor_find_advisor {
+    .page_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-2xl;
+
+        h1 {
+            color: $text-primary;
+            font-size: $font-2xl;
+            font-weight: $font-semibold;
+            margin: 0;
+        }
+
+        .mobile_filter_btn {
+            display: none;
+            padding: $spacing-sm $spacing-lg;
+            background: $primary-500;
+            color: white;
+            border: none;
+            border-radius: $radius-md;
+            font-size: $font-sm;
+            font-weight: $font-medium;
+            cursor: pointer;
+            transition: $transition-fast;
+            gap: $spacing-xs;
+
+            &:hover {
+                background: $primary-600;
+            }
+
+            @media (max-width: $breakpoint-lg) {
+                display: flex;
+                align-items: center;
+            }
+        }
+    }
+
+    .advisor_content {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: $spacing-2xl;
+        min-height: calc(100vh - 200px);
+
+        @media (max-width: $breakpoint-lg) {
+            grid-template-columns: 1fr;
+            gap: $spacing-lg;
+        }
+    }
+
+    // Mobile Filter Overlay
+    .mobile_filter_overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1100;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-end;
+
+        .mobile_filter_sidebar {
+            background: $bg-primary;
+            border-radius: $radius-lg;
+            padding: $spacing-xl;
+            border: 1px solid $border-primary;
+            width: 100%;
+            max-width: 300px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideInRight 0.3s ease-out;
+            height: fit-content;
+            position: sticky;
+            top: $spacing-xl;
+
+            .mobile_filter_header {
+                margin-bottom: $spacing-xl;
+
+                h3 {
+                    color: $text-primary;
+                    font-size: $font-lg;
+                    font-weight: $font-semibold;
+                    margin: 0 0 $spacing-sm 0;
+                }
+
+                p {
+                    color: $text-secondary;
+                    font-size: $font-sm;
+                    margin: 0;
+                }
+
+                .close_mobile_filters {
+                    position: absolute;
+                    top: $spacing-md;
+                    right: $spacing-md;
+                    background: none;
+                    border: none;
+                    font-size: $font-xl;
+                    color: $text-muted;
+                    cursor: pointer;
+                    padding: $spacing-xs;
+                    line-height: 1;
+                    transition: $transition-fast;
+
+                    &:hover {
+                        color: $text-primary;
+                    }
+                }
+            }
+        }
+    }
+
+    // Sidebar Filter Styles
+    .advisor_sidebar {
+        background: $bg-primary;
+        border-radius: $radius-lg;
+        padding: $spacing-xl;
+        box-shadow: $shadow-sm;
+        border: 1px solid $border-primary;
+        height: fit-content;
+        position: sticky;
+        top: $spacing-xl;
+
+        .sidebar_header {
+            margin-bottom: $spacing-xl;
+
+            h3 {
+                color: $text-primary;
+                font-size: $font-lg;
+                font-weight: $font-semibold;
+                margin: 0 0 $spacing-sm 0;
+            }
+
+            p {
+                color: $text-secondary;
+                font-size: $font-sm;
+                margin: 0;
+            }
+        }
+
+        .filter_section {
+            margin-bottom: $spacing-xl;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            h4 {
+                color: $text-primary;
+                font-size: $font-base;
+                font-weight: $font-medium;
+                margin: 0 0 $spacing-md 0;
+                display: flex;
+                align-items: center;
+                gap: $spacing-sm;
+            }
+
+            .filter_item {
+                margin-bottom: $spacing-lg;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+                label {
+                    display: block;
+                    color: $text-secondary;
+                    font-size: $font-sm;
+                    font-weight: $font-medium;
+                    margin-bottom: $spacing-sm;
+                }
+
+                .option_select {
+                    width: 100%;
+                }
+
+                .price_range {
+                    display: flex;
+                    gap: $spacing-sm;
+                    align-items: center;
+
+                    input {
+                        flex: 1;
+                        padding: $spacing-sm $spacing-md;
+                        border: 1px solid $border-secondary;
+                        border-radius: $radius-md;
+                        font-size: $font-sm;
+                        color: $text-primary;
+
+                        &:focus {
+                            outline: none;
+                            border-color: $primary-500;
+                            box-shadow: 0 0 0 2px rgba($primary-500, 0.1);
+                        }
+                    }
+
+                    span {
+                        color: $text-muted;
+                        font-size: $font-sm;
+                    }
+                }
+
+                .checkbox_group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: $spacing-sm;
+
+                    .checkbox_item {
+                        display: flex;
+                        align-items: center;
+                        gap: $spacing-sm;
+                        cursor: pointer;
+                        padding: $spacing-xs 0;
+
+                        input[type="checkbox"] {
+                            width: 18px;
+                            height: 18px;
+                            cursor: pointer;
+                            flex-shrink: 0;
+                            appearance: none;
+                            border: 2px solid $border-secondary;
+                            border-radius: 4px;
+                            background: $bg-primary;
+                            position: relative;
+                            margin: 0;
+
+                            &:checked {
+                                background: $primary-500;
+                                border-color: $primary-500;
+
+                                &::after {
+                                    content: "✓";
+                                    position: absolute;
+                                    top: 50%;
+                                    left: 50%;
+                                    transform: translate(-50%, -50%);
+                                    color: white;
+                                    font-size: 12px;
+                                    font-weight: bold;
+                                }
+                            }
+
+                            &:hover {
+                                border-color: $primary-300;
+                            }
+
+                            &:focus {
+                                outline: 2px solid rgba($primary-500, 0.2);
+                                outline-offset: 2px;
+                            }
+                        }
+
+                        label {
+                            margin: 0;
+                            cursor: pointer;
+                            font-size: $font-sm;
+                            color: $text-secondary;
+                            line-height: 1.4;
+                            user-select: none;
+                        }
+
+                        &:hover {
+                            label {
+                                color: $text-primary;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .clear_filters {
+            width: 100%;
+            margin-top: $spacing-lg;
+            padding: $spacing-sm $spacing-md;
+            background: transparent;
+            border: 1px solid $border-secondary;
+            color: $text-secondary;
+            border-radius: $radius-md;
+            font-size: $font-sm;
+            cursor: pointer;
+            transition: $transition-fast;
+
+            &:hover {
+                background: $gray-50;
+                border-color: $primary-300;
+                color: $primary-600;
+            }
+        }
+    }
+}
+
+// Main Content Area
+.advisor_main {
+    .search_section {
+        margin-bottom: $spacing-xl;
+
+        .search_container {
+            position: relative;
+            max-width: 500px;
+
+            .search_input_wrapper {
+                position: relative;
+
+                .search_icon {
+                    position: absolute;
+                    left: $spacing-md;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: $text-muted;
+                    width: 20px;
+                    height: 20px;
+                }
+
+            }
+        }
+    }
+
+    .results_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-xl;
+
+        .results_count {
+            color: $text-secondary;
+            font-size: $font-sm;
+
+            strong {
+                color: $text-primary;
+                font-weight: $font-medium;
+            }
+        }
+
+        .sort_options {
+            display: flex;
+            align-items: center;
+            gap: $spacing-sm;
+
+            label {
+                color: $text-secondary;
+                font-size: $font-sm;
+                font-weight: $font-medium;
+            }
+
+            .option_select {
+                min-width: 150px;
+            }
+        }
+    }
+
+    // Advisor Cards Grid
+    .advisor_cards_grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: $spacing-lg;
+        margin-bottom: $spacing-2xl;
+
+        @media (max-width: $breakpoint-md) {
+            grid-template-columns: 1fr;
+            gap: $spacing-lg;
+        }
+    }
+
+    // Individual Advisor Card
+    .advisor_card {
+        background: $bg-primary;
+        border-radius: $radius-lg;
+        padding: $spacing-xl;
+        box-shadow: $shadow-sm;
+        border: 1px solid $border-primary;
+        transition: $transition-normal;
+        position: relative;
+
+        .card_header {
+            display: flex;
+            align-items: flex-start;
+            gap: $spacing-md;
+            margin-bottom: $spacing-lg;
+
+            .advisor_avatar {
+                width: 60px;
+                height: 60px;
+                border-radius: $radius-full;
+                object-fit: cover;
+                border: 2px solid $border-light;
+            }
+
+            .advisor_info {
+                flex: 1;
+
+                .advisor_name {
+                    color: $text-primary;
+                    font-size: $font-lg;
+                    font-weight: $font-semibold;
+                    margin: 0 0 $spacing-xs 0;
+                }
+
+                .advisor_title {
+                    color: $text-secondary;
+                    font-size: $font-sm;
+                    margin: 0 0 $spacing-sm 0;
+                }
+
+                .advisor_rating {
+                    display: flex;
+                    align-items: center;
+                    gap: $spacing-xs;
+
+                    .stars {
+                        display: flex;
+                        gap: 2px;
+
+                        .star {
+                            color: $warning-400;
+                            font-size: 14px;
+                        }
+                    }
+
+                    .rating_text {
+                        color: $text-muted;
+                        font-size: $font-xs;
+                    }
+                }
+            }
+
+            .advisor_status {
+                position: absolute;
+                top: $spacing-md;
+                right: $spacing-md;
+
+                .status_badge {
+                    padding: $spacing-xs $spacing-sm;
+                    border-radius: $radius-md;
+                    font-size: $font-xs;
+                    font-weight: $font-medium;
+                    text-transform: uppercase;
+
+                    &.online {
+                        background: $success-50;
+                        color: $success-700;
+                        border: 1px solid $success-200;
+                    }
+
+                    &.offline {
+                        background: $gray-50;
+                        color: $gray-600;
+                        border: 1px solid $gray-200;
+                    }
+                }
+            }
+        }
+
+        .card_body {
+            .advisor_specialties {
+                margin-bottom: $spacing-lg;
+
+                .specialties_title {
+                    color: $text-secondary;
+                    font-size: $font-sm;
+                    font-weight: $font-medium;
+                    margin: 0 0 $spacing-sm 0;
+                }
+
+                .specialties_list {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: $spacing-xs;
+
+                    .specialty_tag {
+                        padding: $spacing-xs $spacing-sm;
+                        background: $primary-50;
+                        color: $primary-700;
+                        border-radius: $radius-md;
+                        font-size: $font-xs;
+                        font-weight: $font-medium;
+                        border: 1px solid $primary-200;
+                    }
+                }
+            }
+
+            .advisor_stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: $spacing-md;
+                margin-bottom: $spacing-lg;
+
+                .stat_item {
+                    text-align: center;
+
+                    .stat_value {
+                        color: $text-primary;
+                        font-size: $font-lg;
+                        font-weight: $font-semibold;
+                        margin: 0 0 $spacing-xs 0;
+                    }
+
+                    .stat_label {
+                        color: $text-muted;
+                        font-size: $font-xs;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                    }
+                }
+            }
+
+            .advisor_description {
+                color: $text-secondary;
+                font-size: $font-sm;
+                line-height: $leading-normal;
+                margin-bottom: $spacing-lg;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .card_footer {
+                display: flex;
+                justify-content: space-between;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: $spacing-md;
+
+                .advisor_price {
+                    .price_label {
+                        color: $text-muted;
+                        font-size: $font-xs;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        margin-bottom: $spacing-xs;
+                    }
+
+                    .price_value {
+                        color: $text-primary;
+                        font-size: $font-lg;
+                        font-weight: $font-semibold;
+                    }
+                }
+
+                .card_buttons {
+                    display: flex;
+                    justify-content: end;
+                    gap: $spacing-md;
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    // No Results State
+    .no_results {
+        text-align: center;
+        padding: $spacing-5xl $spacing-xl;
+        color: $text-muted;
+
+        .no_results_icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto $spacing-xl;
+            color: $gray-300;
+        }
+
+        h3 {
+            color: $text-secondary;
+            font-size: $font-xl;
+            font-weight: $font-medium;
+            margin: 0 0 $spacing-md 0;
+        }
+
+        p {
+            color: $text-muted;
+            font-size: $font-base;
+            margin: 0;
+        }
+    }
+
+    // Loading State
+    .loading_state {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: $spacing-5xl $spacing-xl;
+
+        .loading_spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid $border-light;
+            border-top: 3px solid $primary-500;
+            border-radius: $radius-full;
+            animation: spin 1s linear infinite;
+        }
+    }
+}
+
+// Mobile Responsive
+@media (max-width: $breakpoint-lg) {
+    .advisor_content {
+        grid-template-columns: 1fr;
+    }
+
+    .advisor_sidebar {
+        display: none; // Hide desktop sidebar on mobile
+    }
+
+    .advisor_cards_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .advisor_card {
+        .card_header {
+            .advisor_avatar {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        .advisor_stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card_footer {
+            flex-direction: column;
+            gap: $spacing-md;
+            align-items: flex-start;
+
+            .card_buttons {
+                width: 100%;
+                justify-content: space-between;
+
+                .view_profile_button,
+                .book_now_button {
+                    flex: 1;
+                    justify-content: center;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: $breakpoint-md) {
+    .mobile_filter_overlay {
+        padding: $spacing-md;
+
+        .mobile_filter_sidebar {
+            max-width: 100%;
+            max-height: 95vh;
+        }
+    }
+}
+
+// Animation for loading spinner
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+// Animation for mobile filter sidebar
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

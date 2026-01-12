@@ -1,0 +1,347 @@
+// ===========================================
+// Vendor My Bookings Card Design
+// ===========================================
+
+.vendor_my_bookings_card {
+
+    .page_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-2xl;
+
+        .book_new_button {
+            display: flex;
+            align-items: center;
+            gap: $spacing-sm;
+            padding: $spacing-md $spacing-xl;
+            background: $primary-500;
+            color: white;
+            border: none;
+            border-radius: $radius-lg;
+            font-weight: $font-semibold;
+            font-size: $font-base;
+            cursor: pointer;
+            transition: all $transition-normal;
+
+            &:hover {
+                background: $primary-600;
+                transform: translateY(-1px);
+                box-shadow: $shadow-md;
+            }
+        }
+    }
+
+    .booking_tabs {
+        padding: $spacing-xl;
+        border: 1px solid $border-primary;
+        border-radius: $radius-2xl;
+        background-color: $bg-primary;
+
+        .setting_scroll {
+
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: $spacing-sm;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+
+                .nav-item {
+                    .nav-link {
+                        background-color: $bg-primary;
+                        border: 1px solid $border-secondary;
+                        color: $text-secondary;
+                        padding: $spacing-md $spacing-xl;
+                        border-radius: $radius-lg;
+                        font-size: $font-sm;
+                        font-weight: $font-medium;
+                        cursor: pointer;
+                        text-decoration: none;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: $spacing-sm;
+
+                        &:hover {
+                            background-color: $primary-50;
+                            border-color: $primary-200;
+                            color: $primary-600;
+                        }
+
+                        &.active {
+                            background-color: $primary-500;
+                            border-color: $primary-500;
+                            color: $bg-primary;
+
+                            .tab_count {
+                                background-color: rgba(255, 255, 255, 0.2);
+                                color: $bg-primary;
+                            }
+                        }
+
+                        .tab_count {
+                            background-color: $primary-100;
+                            color: $primary-600;
+                            width: 24px;
+                            height: 24px;
+                            border-radius: $radius-full;
+                            font-size: $font-xs;
+                            font-weight: $font-semibold;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            margin-left: $spacing-xs;
+                            padding: 0;
+                        }
+
+                        &:focus {
+                            outline: none;
+                        }
+                    }
+                }
+            }
+        }
+
+        .tab_content {
+            .tab-pane {
+                display: none;
+
+                &.show.active {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    .booking_cards_container {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-lg;
+        padding-top: $spacing-lg;
+
+        .booking_card {
+            position: relative;
+            background: $bg-primary;
+            border-radius: $radius-lg;
+            border: 1px solid $border-secondary;
+            padding: $spacing-xl;
+
+            .status_badge {
+                position: absolute;
+                top: $spacing-lg;
+                right: $spacing-lg;
+            }
+
+            .booking_card_content {
+                display: flex;
+                gap: $spacing-lg;
+                margin-bottom: $spacing-lg;
+
+                .client_avatar {
+                    width: 56px;
+                    height: 56px;
+                    border-radius: $radius-full;
+                    background: linear-gradient(135deg, $primary-400, $primary-600);
+                    flex-shrink: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    overflow: hidden;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+
+                    .avatar_initials {
+                        font-size: $font-lg;
+                        font-weight: $font-bold;
+                        color: white;
+                    }
+                }
+
+                .booking_info {
+                    flex: 1;
+                    min-width: 0;
+
+                    .client_name {
+                        font-size: $font-lg;
+                        font-weight: $font-semibold;
+                        color: $text-primary;
+                        margin: 0 0 4px 0;
+                    }
+
+                    .consultation_type {
+                        font-size: $font-sm;
+                        color: $text-secondary;
+                        margin: 0 0 $spacing-md 0;
+                        font-weight: $font-normal;
+                        line-height: $leading-normal;
+                    }
+
+                    .booking_details {
+                        display: flex;
+                        gap: $spacing-lg;
+                        margin-bottom: $spacing-sm;
+                        flex-wrap: wrap;
+
+                        .detail_item {
+                            display: flex;
+                            align-items: center;
+                            gap: 6px;
+                            font-size: $font-xs;
+                            color: $text-muted;
+
+                            svg {
+                                color: $primary-500;
+                                flex-shrink: 0;
+                            }
+                        }
+                    }
+
+                    .booking_notes {
+                        font-size: $font-sm;
+                        color: $text-secondary;
+                        margin-bottom: $spacing-sm;
+                        line-height: $leading-relaxed;
+
+                        strong {
+                            color: $text-primary;
+                            font-weight: $font-medium;
+                        }
+                    }
+
+                    .booking_price {
+                        font-size: $font-xl;
+                        font-weight: $font-bold;
+                        color: $primary-600;
+                    }
+                }
+            }
+
+            .booking_actions {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: $spacing-sm;
+                padding-top: $spacing-md;
+                border-top: 1px solid $border-light;
+
+                .more_options_button {
+                    min-width: 44px;
+                    border: 1px solid $border-primary;
+                    background: $bg-primary;
+                    color: $text-secondary;
+                }
+            }
+        }
+
+    }
+
+    .no_bookings_state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: $spacing-5xl $spacing-xl;
+        text-align: center;
+        border-radius: $radius-xl;
+        border: 2px dashed $border-light;
+        margin: $spacing-xl 0;
+        min-height: 300px;
+
+        svg {
+            margin-bottom: $spacing-lg;
+            color: $primary-300;
+            opacity: 0.8;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        h3 {
+            font-size: $font-2xl;
+            font-weight: $font-semibold;
+            color: $text-primary;
+            margin: 0 0 $spacing-sm 0;
+            line-height: $leading-tight;
+        }
+
+        p {
+            font-size: $font-base;
+            margin: 0;
+            color: $text-secondary;
+            line-height: $leading-relaxed;
+            max-width: 400px;
+        }
+    }
+
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Responsive Design
+@media (max-width: $breakpoint-lg) {
+    .vendor_my_bookings_card {
+        padding: $spacing-xl;
+
+        .bookings_page_header {
+            flex-direction: column;
+            gap: $spacing-lg;
+
+            .book_new_button {
+                width: 100%;
+            }
+        }
+
+        .booking_tabs {
+            gap: $spacing-sm;
+            overflow-x: auto;
+
+            .tab_item {
+                padding: $spacing-sm $spacing-md;
+                white-space: nowrap;
+            }
+        }
+
+        .booking_card {
+            .booking_card_content {
+                flex-direction: column;
+                gap: $spacing-lg;
+
+                .client_avatar {
+                    align-self: center;
+                }
+            }
+
+            .booking_actions {
+                flex-wrap: wrap;
+
+                .message_button,
+                .join_button {
+                    flex: 1 1 calc(50% - $spacing-md);
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: $breakpoint-md) {
+    .vendor_my_bookings_card {
+        padding: $spacing-lg;
+
+        .booking_card {
+            padding: $spacing-xl;
+        }
+    }
+}

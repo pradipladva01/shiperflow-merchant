@@ -1,0 +1,216 @@
+// .login_section {
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   min-height: 100vh;
+//   background-color: #f9fafb;
+//   padding: 20px;
+// }
+
+// .login_main {
+//   background: white;
+//   border-radius: 12px;
+//   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+//   padding: 2rem;
+//   width: 100%;
+//   max-width: 400px;
+// }
+
+// .login_top {
+//   text-align: center;
+//   margin-bottom: 1.5rem;
+// }
+
+// .login_top h5 {
+//   font-size: 1.5rem;
+//   font-weight: 700;
+//   color: #111827;
+//   margin-bottom: 0.5rem;
+// }
+
+// .login_top h6 {
+//   font-size: 1.125rem;
+//   font-weight: 500;
+//   color: #6b7280;
+// }
+
+// .login_form {
+//   margin-bottom: 1.5rem;
+// }
+
+// .input_main {
+//   margin-bottom: 1rem;
+// }
+
+// .input_main label {
+//   display: block;
+//   font-size: 0.875rem;
+//   font-weight: 500;
+//   color: #374151;
+//   margin-bottom: 0.5rem;
+// }
+
+// .input_main input {
+//   width: 100%;
+//   padding: 0.75rem 1rem;
+//   border: 1px solid #d1d5db;
+//   border-radius: 6px;
+//   font-size: 1rem;
+//   transition: border-color 0.2s;
+// }
+
+// .input_main input:focus {
+//   outline: none;
+//   border-color: #3b82f6;
+//   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+// }
+
+// .password_input_wrapper {
+//   position: relative;
+// }
+
+// .password_input_wrapper input {
+//   padding-right: 2.5rem;
+// }
+
+// .input_icon {
+//   position: absolute;
+//   left: 0.75rem;
+//   top: 50%;
+//   transform: translateY(-50%);
+//   color: #6b7280;
+//   display: flex;
+//   align-items: center;
+//   z-index: 10;
+// }
+
+
+// .error {
+//   color: #ef4444;
+//   font-size: 0.75rem;
+//   margin-top: 0.25rem;
+// }
+
+// .submit_btn {
+//   width: 100%;
+//   background-color: #3b82f6;
+//   color: white;
+//   border: none;
+//   border-radius: 6px;
+//   padding: 0.75rem 1rem;
+//   font-size: 1rem;
+//   font-weight: 500;
+//   cursor: pointer;
+//   transition: background-color 0.2s;
+//   margin-bottom: 1rem;
+//   position: relative;
+//   overflow: hidden;
+// }
+
+// .submit_btn:hover {
+//   background-color: #2563eb;
+// }
+
+// .submit_btn:disabled {
+//   background-color: #9ca3af;
+//   cursor: not-allowed;
+// }
+
+// .verification_notice {
+//   text-align: center;
+//   margin-bottom: 1.5rem;
+//   padding: 0.75rem;
+//   background-color: #f0f9ff;
+//   border-radius: 6px;
+// }
+
+// .verification_notice p {
+//   margin: 0.25rem 0;
+// }
+
+// .phone_number {
+//   font-weight: 600;
+//   color: #111827;
+// }
+
+// .resend_code {
+//   text-align: center;
+//   margin-top: 1rem;
+//   font-size: 0.875rem;
+//   color: #6b7280;
+// }
+
+// .resend_code button {
+//   background: none;
+//   border: none;
+//   color: #3b82f6;
+//   cursor: pointer;
+//   font-weight: 500;
+// }
+
+// .resend_code button:hover {
+//   text-decoration: underline;
+// }
+
+// .login_divider {
+//   display: flex;
+//   align-items: center;
+//   margin: 20px 0;
+//   color: #6b7280;
+// }
+
+// .login_divider::before,
+// .login_divider::after {
+//   content: "";
+//   flex: 1;
+//   border-bottom: 1px solid #e5e7eb;
+// }
+
+// .login_divider span {
+//   padding: 0 15px;
+//   font-size: 14px;
+// }
+
+// .email_login_btn {
+//   width: 100%;
+//   background-color: #f3f4f6;
+//   color: #374151;
+//   border: 1px solid #e5e7eb;
+//   border-radius: 6px;
+//   padding: 0.75rem 1rem;
+//   font-size: 1rem;
+//   font-weight: 500;
+//   cursor: pointer;
+//   transition: background-color 0.2s;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 8px;
+// }
+
+// .email_login_btn:hover {
+//   background-color: #e5e7eb;
+// }
+
+// .login_options {
+//   text-align: center;
+//   border-top: 1px solid #e5e7eb;
+//   padding-top: 1.5rem;
+// }
+
+// .register_btn {
+//   font-size: 0.875rem;
+//   color: #6b7280;
+//   margin-right: 0.5rem;
+// }
+
+// .login_btn_secondary {
+//   color: #3b82f6;
+//   font-size: 0.875rem;
+//   font-weight: 500;
+//   text-decoration: none;
+// }
+
+// .login_btn_secondary:hover {
+//   text-decoration: underline;
+// }

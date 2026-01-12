@@ -1,0 +1,805 @@
+@import '../utils/variables';
+
+.sidebar_main {
+    width: $sidebar-width;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: $z-fixed;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+    transition: width $transition-normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &.active {
+        width: $sidebar-width-collapsed;
+
+        .navbar_wrapper {
+            width: $sidebar-width-collapsed;
+
+            .top_header {
+                justify-content: center;
+                padding: $spacing-lg;
+                flex-direction: row;
+
+                a img {
+                    width: 40px;
+                    filter: brightness(1.2) contrast(1.1);
+                }
+
+                .version_badge {
+                    display: none;
+                }
+            }
+
+            .navbar_content {
+                .simplebar_wrapper {
+                    .user_card {
+                        margin: 0 10px 10px;
+
+                        .card_body {
+                            padding: 10px;
+                            justify-content: center;
+                            background: #f8fafc;
+
+                            .user_img {
+                                width: 30px;
+                                height: 30px;
+                                border: 2px solid #d1d5db;
+                            }
+                        }
+                    }
+
+                    .navbar {
+                        .navbar_item {
+                            margin: 0 10px;
+
+                            .navbar_link {
+                                padding: 16px;
+                                justify-content: center;
+                                margin-bottom: 4px;
+                                border-radius: 12px;
+                                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                backdrop-filter: blur(20px);
+                                -webkit-backdrop-filter: blur(20px);
+
+                                .icon_wrapper {
+                                    width: 24px;
+                                    height: 24px;
+                                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                }
+
+                                svg {
+                                    width: 24px;
+                                    height: 24px;
+                                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                }
+
+                                &:hover {
+                                    background: $primary-50;
+                                }
+
+                                &.active {
+                                    background: $primary-50;
+                                    position: relative;
+
+                                    &::before {
+                                        content: '';
+                                        position: absolute;
+                                        left: 0;
+                                        top: 0;
+                                        bottom: 0;
+                                        width: 4px;
+                                        background: $primary-500;
+                                        border-radius: 0 2px 2px 0;
+                                    }
+                                }
+
+                                &:active {
+                                    transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+                                }
+                            }
+
+                            .dropdown_wrapper {
+                                .dropdown_toggle {
+                                    padding: 16px;
+                                    justify-content: center;
+                                    margin-bottom: 4px;
+                                    border-radius: 12px;
+                                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                    backdrop-filter: blur(20px);
+                                    -webkit-backdrop-filter: blur(20px);
+
+                                    .icon_wrapper {
+                                        width: 24px;
+                                        height: 24px;
+                                        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                    }
+
+                                    svg {
+                                        width: 24px;
+                                        height: 24px;
+                                        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                    }
+
+                                    &:hover {
+                                        background: #f0f9ff;
+                                        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+                                    }
+
+                                    &:active {
+                                        transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+                                    }
+                                }
+
+                                // Hide dropdown menu in collapsed state
+                                .dropdown_menu {
+                                    width: 60px;
+
+                                    .dropdown_item {
+                                        .dropdown_link {
+                                            border-radius: 12px;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .sidebar_footer {
+                margin: 0 10px;
+
+                .navbar_link {
+                    padding: 16px;
+                    justify-content: center;
+                    margin-bottom: 10px;
+                    border-radius: 12px;
+                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                    backdrop-filter: blur(20px);
+                    -webkit-backdrop-filter: blur(20px);
+
+                    .icon_wrapper {
+                        width: 24px;
+                        height: 24px;
+                        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                    }
+
+                    svg {
+                        width: 24px;
+                        height: 24px;
+                        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                    }
+
+                    &:hover {
+                        background: #fef2f2;
+                        border-color: #fecaca;
+                    }
+
+                    &:active {
+                        transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+                    }
+                }
+            }
+        }
+    }
+
+    .navbar_wrapper {
+        width: $sidebar-width;
+        background: inherit;
+        transition: width $transition-normal;
+
+        .top_header {
+            height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px $spacing-2xl;
+            transition: all $transition-normal;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+            gap: 8px;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent 0%, #d1d5db 50%, transparent 100%);
+            }
+
+            a {
+                text-align: center;
+
+                h6 {
+                    font-size: 30px;
+                    font-weight: $font-bold;
+                    margin: 0;
+                    color: #1f2937;
+                    text-shadow: none;
+                }
+
+                img {
+                    width: 150px;
+                    filter: none;
+                }
+            }
+
+            .version_badge {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-top: 4px;
+
+                .version_text {
+                    font-size: 10px;
+                    font-weight: $font-semibold;
+                    color: $warning-500;
+                    background: $warning-100;
+                    padding: 4px 10px;
+                    border-radius: $radius-md;
+                    border: 1px solid $warning-500;
+                    text-transform: uppercase;
+                }
+            }
+        }
+
+        .navbar_content {
+            .simplebar_wrapper {
+                position: relative;
+                height: calc(100vh - 180px);
+                padding: 10px 0;
+                overflow-y: scroll;
+
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+
+                .user_card {
+                    margin: 0 15px 15px;
+                    transition: all $transition-normal;
+
+                    .card_body {
+                        background: #f8fafc;
+                        padding: $spacing-xl;
+                        display: flex;
+                        align-items: center;
+                        gap: 15px;
+                        color: #374151;
+                        border: 1px solid #e5e7eb;
+                        border-radius: $radius-2xl;
+                        transition: all $transition-normal;
+                        position: relative;
+                        overflow: hidden;
+
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            right: 0;
+                            height: 1px;
+                            background: linear-gradient(90deg, transparent 0%, #d1d5db 50%, transparent 100%);
+                        }
+
+                        .user_img {
+                            width: 45px;
+                            height: 45px;
+                            transition: all $transition-normal;
+                            border: 2px solid #d1d5db;
+                            border-radius: $radius-full;
+                            padding: 2px;
+
+                            img {
+                                width: 100%;
+                                height: 100%;
+                                border-radius: $radius-full;
+                                object-fit: cover;
+                                // object-position: 0px -10px;
+                            }
+                        }
+
+                        .user_name {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 0;
+
+                            h6 {
+                                color: #374151;
+                                font-size: $font-sm;
+                                margin: 0;
+                                font-weight: $font-semibold;
+                                text-shadow: none;
+                            }
+
+                            span {
+                                font-size: $font-xs;
+                                line-height: 16px;
+                                opacity: 0.8;
+                                color: #6b7280;
+                            }
+                        }
+                    }
+                }
+
+                .navbar {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    gap: 5px;
+
+                    h6 {
+                        margin: $spacing-xl 15px 10px;
+                        color: rgba(255, 255, 255, 0.6);
+                        font-size: $font-xs;
+                        font-weight: $font-semibold;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        position: relative;
+
+                        &::after {
+                            content: '';
+                            position: absolute;
+                            bottom: -5px;
+                            left: 0;
+                            width: 30px;
+                            height: 2px;
+                            background: linear-gradient(90deg, $primary-500 0%, transparent 100%);
+                            border-radius: 1px;
+                        }
+                    }
+
+                    .navbar_item {
+                        // margin: 0 15px;
+                        width: 100%;
+                        transition: width $transition-normal;
+                        margin: 0;
+
+                        // Dropdown wrapper styles
+                        .dropdown_wrapper {
+                            position: relative;
+                            width: 100%;
+
+                            .dropdown_toggle {
+                                width: 100%;
+                                padding: 16px $spacing-xl;
+                                color: #6b7280 !important;
+                                border: 1px solid transparent;
+                                position: relative;
+                                font-size: $font-sm;
+                                font-weight: $font-medium;
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                gap: 12px;
+                                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                text-decoration: none;
+                                overflow: hidden;
+                                background: transparent;
+                                cursor: pointer;
+
+                                .icon_wrapper_main {
+                                    display: flex;
+                                    gap: 12px;
+                                }
+
+                                .icon_wrapper {
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    width: 22px;
+                                    height: 22px;
+                                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                }
+
+                                .dropdown_arrow {
+                                    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                    color: #6b7280;
+
+                                    &.open {
+                                        transform: rotate(180deg);
+                                    }
+                                }
+
+                                &:hover {
+                                    background: $primary-50;
+                                    color: $primary-500 !important;
+                                }
+
+                                &:active {
+                                    transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+                                }
+                            }
+
+                            .dropdown_menu {
+                                list-style: none;
+                                padding: 0;
+                                width: 90%;
+                                margin-left: auto;
+
+
+                                .dropdown_item {
+                                    margin: 0;
+
+                                    .dropdown_link {
+                                        width: 100%;
+                                        padding: 16px $spacing-xl;
+                                        color: #6b7280 !important;
+                                        border: 1px solid transparent;
+                                        position: relative;
+                                        font-size: $font-sm;
+                                        font-weight: $font-medium;
+                                        display: flex;
+                                        gap: 12px;
+                                        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                        text-decoration: none;
+                                        // border-radius: 12px;
+                                        margin-bottom: 6px;
+                                        overflow: hidden;
+
+                                        .icon_wrapper {
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            width: 22px;
+                                            height: 22px;
+                                            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+                                        }
+
+                                        .dashboard_icon {
+                                            svg {
+                                                path {
+                                                    fill: #6b7280;
+                                                }
+                                            }
+                                        }
+
+                                        &:hover {
+                                            background: $primary-50;
+                                            color: $primary-500 !important;
+
+                                            .dashboard_icon {
+                                                svg {
+                                                    path {
+                                                        fill: $primary-500;
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        &.active {
+                                            font-weight: $font-semibold;
+                                            color: $primary-500 !important;
+                                            background: $primary-50;
+                                            position: relative;
+
+                                            &::before {
+                                                content: '';
+                                                position: absolute;
+                                                left: 0;
+                                                top: 0;
+                                                bottom: 0;
+                                                width: 4px;
+                                                background: $primary-500;
+                                                border-radius: 0 2px 2px 0;
+                                            }
+
+                                            .dashboard_icon {
+                                                svg {
+                                                    path {
+                                                        fill: $primary-500;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        .navbar_link {
+                            width: 100%;
+                            padding: 16px $spacing-xl;
+                            color: #6b7280 !important;
+                            border: 1px solid transparent;
+                            position: relative;
+                            font-size: $font-sm;
+                            font-weight: $font-medium;
+                            display: flex;
+                            gap: 12px;
+                            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                            text-decoration: none;
+                            overflow: hidden;
+
+                            .icon_wrapper {
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                width: 22px;
+                                height: 22px;
+                                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+                            }
+
+                            .dashboard_icon {
+                                svg {
+                                    path {
+                                        fill: #6b7280;
+                                    }
+                                }
+                            }
+
+
+                            &:hover {
+                                background: $primary-50;
+                                color: $primary-500 !important;
+
+                                .dashboard_icon {
+                                    svg {
+                                        path {
+                                            fill: $primary-500;
+                                        }
+                                    }
+                                }
+                            }
+
+                            &.active {
+                                font-weight: $font-semibold;
+                                color: $primary-500 !important;
+                                background: $primary-50;
+                                position: relative;
+
+                                &::before {
+                                    content: '';
+                                    position: absolute;
+                                    left: 0;
+                                    top: 0;
+                                    bottom: 0;
+                                    width: 4px;
+                                    background: $primary-500;
+                                    border-radius: 0 4px 4px 0;
+                                }
+
+                                .dashboard_icon {
+                                    svg {
+                                        path {
+                                            fill: $primary-500;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .sidebar_footer {
+            margin: 0 15px;
+            transition: all $transition-normal;
+
+            .navbar_link {
+                padding: 16px $spacing-xl;
+                color: #6b7280 !important;
+                position: relative;
+                font-size: $font-sm;
+                font-weight: $font-medium;
+                display: flex;
+                gap: 12px;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                background: #f8fafc;
+                border: 1px solid #e5e7eb;
+                border-radius: 12px;
+                width: 100%;
+                // margin-bottom: 15px;
+                overflow: hidden;
+
+                &:hover {
+                    background: #fef2f2;
+                    color: #dc2626 !important;
+                    border-color: #fecaca;
+
+                    svg {
+                        stroke: $primary-500;
+
+                        path {
+                            fill: $primary-500;
+                        }
+                    }
+                }
+
+                // iOS 26 style press effect
+                &:active {
+                    transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+
+                .icon_wrapper {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 22px;
+                    height: 22px;
+                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+
+                svg {
+                    width: 22px;
+                    height: 22px;
+                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                    stroke: #6b7280;
+
+                    path {
+                        fill: #6b7280;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Mobile sidebar close button
+.sidebar-close-btn {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 8px;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+
+    &:hover {
+        background: #f0f9ff;
+        border-color: #d1d5db;
+        color: $primary-500;
+    }
+}
+
+// Mobile backdrop
+.sidebar-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: calc($z-modal-backdrop - 1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+// Mobile-first responsive design
+// Mobile devices (up to 768px)
+@media (max-width: $breakpoint-md) {
+    .sidebar_main {
+        left: -$sidebar-width;
+        width: $sidebar-width;
+        transform: translateX(-100%);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+        z-index: $z-modal;
+
+        &.mobile-open {
+            transform: translateX(0);
+            left: 0;
+            z-index: $z-modal;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        // Hide collapsed state on mobile - force full width
+        &.active {
+            width: $sidebar-width;
+            left: -$sidebar-width;
+            transform: translateX(-100%);
+        }
+    }
+
+    // Update top header for mobile
+    .sidebar_main .navbar_wrapper .top_header {
+        position: relative;
+        padding-right: 60px;
+        align-items: flex-start;
+        gap: 0;
+    }
+}
+
+// Tablet devices (768px to 992px)
+@media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg) {
+    .sidebar_main {
+        left: -$sidebar-width;
+        width: $sidebar-width;
+        transform: translateX(-100%);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+        z-index: $z-modal;
+
+        &.mobile-open {
+            transform: translateX(0);
+            left: 0;
+            z-index: $z-modal;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        &.active {
+            width: $sidebar-width;
+            left: -$sidebar-width;
+            transform: translateX(-100%);
+        }
+    }
+}
+
+// Desktop devices (992px and above)
+@media (min-width: $breakpoint-lg) {
+    .sidebar_main {
+        left: 0;
+        transform: translateX(0);
+
+        &.active {
+            width: $sidebar-width-collapsed;
+            left: 0;
+            transform: translateX(0);
+        }
+    }
+}
+
+@media (max-width: 481px) {
+    .sidebar_main {
+        left: -$sidebar-width;
+        width: $sidebar-width;
+        transform: translateX(-100%);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+        z-index: $z-modal;
+
+        &.mobile-open {
+            transform: translateX(0);
+            left: 0;
+            z-index: $z-modal;
+            overflow-y: scroll;
+        }
+
+        // Hide collapsed state on mobile - force full width
+        &.active {
+            width: $sidebar-width;
+            left: -$sidebar-width;
+            transform: translateX(-100%);
+        }
+    }
+
+    .sidebar_main .navbar_wrapper .navbar_content .simplebar_wrapper .user_card {
+        display: none;
+    }
+
+    .sidebar_main .navbar_wrapper .navbar_content .simplebar_wrapper {
+        overflow-y: scroll;
+    }
+}

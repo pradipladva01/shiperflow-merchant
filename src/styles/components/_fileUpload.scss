@@ -1,0 +1,392 @@
+@import '../utils/variables';
+
+// File Upload Component Styles
+.file-upload-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.file-upload-label {
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    color: $text-primary;
+    margin-bottom: $spacing-xs;
+
+    .file-upload-required {
+        color: $error-color;
+        margin-left: 2px;
+    }
+
+}
+
+.file-upload {
+    width: 100px;
+    height: 100px;
+    border: 2px dashed $border-primary;
+    border-radius: $radius-2xl;
+    background-color: $bg-primary;
+    cursor: pointer;
+    transition: all $transition-normal;
+    position: relative;
+    overflow: hidden;
+
+    &:hover:not(:disabled) {
+        border-color: $primary-color;
+        background-color: $primary-50;
+    }
+
+    &:focus-within {
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.1);
+    }
+
+    // Size variants
+    &--small {
+        min-height: 80px;
+        padding: $spacing-md;
+    }
+
+    &--medium {
+        min-height: 100px;
+        padding: $spacing-lg;
+    }
+
+    &--large {
+        min-height: 160px;
+        padding: $spacing-xl;
+    }
+
+    // Variant styles
+    &--default {
+        border-color: $border-primary;
+        background-color: $bg-primary;
+    }
+
+    &--outlined {
+        border-color: $primary-color;
+        background-color: transparent;
+
+        &:hover {
+            background-color: $primary-50;
+        }
+    }
+
+    &--filled {
+        background-color: $bg-secondary;
+        border-color: $border-light;
+
+        &:hover {
+            background-color: $primary-50;
+            border-color: $primary-color;
+        }
+    }
+
+
+    // States
+    &--error {
+        border-color: $error-color;
+        background-color: rgba(239, 68, 68, 0.05);
+
+        &:hover {
+            border-color: $error-color;
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+
+        &:focus-within {
+            border-color: $error-color;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+    }
+
+    &--disabled {
+        background-color: $bg-tertiary;
+        border-color: $border-light;
+        cursor: not-allowed;
+        opacity: 0.6;
+
+        &:hover {
+            background-color: $bg-tertiary;
+            border-color: $border-light;
+        }
+    }
+
+    &--drag-over {
+        border-color: $primary-color;
+        background-color: $primary-50;
+        transform: scale(1.02);
+        box-shadow: 0 4px 12px rgba(237, 28, 36, 0.15);
+    }
+}
+
+.file-upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    gap: $spacing-sm;
+}
+
+.file-upload-container {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.file-upload-download-btn {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    background-color: $primary-50;
+    color: $primary-500;
+    border: 1px solid $primary-200;
+    border-radius: $radius-lg;
+    width: max-content;
+    margin-top: $spacing-sm;
+
+    &:disabled {
+        background-color: $bg-tertiary;
+        color: $text-muted;
+        border-color: $border-light;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+}
+
+.file-upload-icon {
+    font-size: 2.5rem;
+    color: $text-muted;
+    margin-bottom: $spacing-xs;
+    transition: all $transition-normal;
+
+    .file-upload:hover & {
+        color: $primary-color;
+        transform: scale(1.1);
+    }
+}
+
+.file-upload-text {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+}
+
+.file-upload-placeholder {
+    font-size: $font-base;
+    font-weight: $font-medium;
+    color: $text-primary;
+    margin: 0;
+    transition: color $transition-normal;
+
+    .file-upload:hover & {
+        color: $primary-color;
+    }
+}
+
+.file-upload-hint {
+    font-size: $font-sm;
+    color: $text-muted;
+    margin: 0;
+    font-weight: $font-normal;
+}
+
+.file-upload-preview {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    width: 200px;
+    overflow-y: auto;
+}
+
+.file-preview-item {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-sm $spacing-md;
+    background-color: $bg-secondary;
+    border: 1px solid $border-light;
+    border-radius: $radius-md;
+    transition: all $transition-normal;
+    position: relative;
+
+}
+
+.file-preview-info {
+    display: flex;
+    align-items: end;
+    gap: $spacing-sm;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.file-preview-icon {
+    font-size: $font-lg;
+    flex-shrink: 0;
+}
+
+.file-preview-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+    border: 1px solid $border-light;
+}
+
+.file-preview-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.file-preview-name {
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    color: $text-primary;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-preview-size {
+    font-size: $font-xs;
+    color: $text-muted;
+    margin: 0;
+}
+
+.file-preview-type {
+    font-size: $font-xs;
+    color: $text-light;
+    margin: 0;
+}
+
+.file-preview-remove {
+    background: none;
+    border: none;
+    color: $text-muted;
+    cursor: pointer;
+    padding: $spacing-xs;
+    border-radius: $radius-sm;
+    font-size: $font-sm;
+    font-weight: $font-bold;
+    transition: all $transition-fast;
+    flex-shrink: 0;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover:not(:disabled) {
+        background-color: $error-color;
+        color: $bg-primary;
+        transform: scale(1.1);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}
+
+.file-upload-error-message {
+    font-size: $font-xs;
+    color: $error-color;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    margin-top: $spacing-xs;
+}
+
+// Responsive adjustments
+@media (max-width: $breakpoint-sm) {
+    .file-upload {
+        &--small {
+            min-height: 60px;
+            padding: $spacing-sm;
+        }
+
+        &--medium {
+            min-height: 100px;
+            padding: $spacing-md;
+        }
+
+        &--large {
+            min-height: 140px;
+            padding: $spacing-lg;
+        }
+    }
+
+    .file-upload-icon {
+        font-size: 2rem;
+    }
+
+    .file-upload-placeholder {
+        font-size: $font-sm;
+    }
+
+    .file-upload-hint {
+        font-size: $font-xs;
+    }
+
+    .file-preview-item {
+        padding: $spacing-xs $spacing-sm;
+    }
+
+    .file-preview-name {
+        font-size: $font-xs;
+    }
+}
+
+// Custom scrollbar for file preview
+.file-upload-preview {
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $bg-tertiary;
+        border-radius: $radius-sm;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $border-primary;
+        border-radius: $radius-sm;
+
+        &:hover {
+            background: $text-muted;
+        }
+    }
+}
+
+// Animation for drag and drop
+@keyframes fileUploadPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.file-upload--drag-over {
+    animation: fileUploadPulse 0.5s ease-in-out infinite;
+}

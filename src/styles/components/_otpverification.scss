@@ -1,0 +1,97 @@
+// .otp-container {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   min-height: 100vh;
+//   background: #f3f4f6;
+ 
+ 
+//   .otp-card {
+//     width: 600px;
+//     background: #fff;
+//     padding: 40px;
+//     border-radius: 12px;
+//     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+//     text-align: center;
+ 
+//     .otp-title {
+//       font-size: 20px;
+//       font-weight: 600;
+//       color: #dc2626;
+//       margin-bottom: 10px;
+//       line-height: 1.5;
+//     }
+ 
+//     .otp-subtitle {
+//       color: #4b5563;
+//       margin-bottom: 30px;
+//       font-size: 14px;
+ 
+//       .highlight {
+//         font-weight: 600;
+//       }
+//     }
+ 
+//     .otp-inputs {
+//       display: flex;
+//       justify-content: space-between;
+//       margin-bottom: 30px;
+      
+           
+ 
+//       input {
+        
+//         width: 60px;
+//         height: 50px;
+//         border: none;
+//         border-bottom: 2px solid #9ca3af;
+//         text-align: center;
+//         font-size: 22px;
+//         font-weight: bold;
+//         outline: none;
+//         transition: border-color 0.3s;
+      
+         
+        
+ 
+//         &:focus {
+//           border-bottom: 2px solid #dc2626;
+//         }
+//       }
+//     }
+ 
+//     .otp-btn {
+//       width: 100%;
+//       background: #dc2626;
+//       color: #fff;
+//       border: none;
+//       padding: 14px;
+//       border-radius: 8px;
+//       font-size: 16px;
+//       font-weight: 500;
+//       cursor: pointer;
+//       transition: background 0.3s;
+ 
+//       &:hover {
+//         background: #b91c1c;
+//       }
+//     }
+ 
+//     .resend-text {
+//       margin-top: 20px;
+//       font-size: 14px;
+//       color: #4b5563;
+ 
+//       .resend-btn {
+//         background: none;
+//         border: none;
+//         color: #dc2626;
+//         font-weight: 600;
+//         margin-left: 5px;
+//         cursor: pointer;
+//         text-decoration: underline;
+//       }
+//     }
+//   }
+// }
+ 

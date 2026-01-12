@@ -1,0 +1,285 @@
+@import '../utils/variables';
+
+
+// Ripple Button Enhanced Styles
+.ripple-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    border: none;
+    border-radius: $radius-md;
+    font-weight: $font-medium;
+    font-size: $font-base;
+    line-height: $leading-normal;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all $transition-normal;
+    outline: none;
+    user-select: none;
+    white-space: nowrap;
+    overflow: hidden;
+
+    &:focus-visible {
+        outline: 2px solid $primary-color;
+        outline-offset: 2px;
+    }
+
+
+    // Size variants
+    &--small {
+        padding: $spacing-sm $spacing-md;
+        font-size: $font-sm;
+        height: 36px;
+        min-width: 80px;
+
+        &.ripple-button--icon-only {
+            width: 36px;
+            min-width: 36px;
+            padding: $spacing-sm;
+        }
+    }
+
+    &--medium {
+        padding: $spacing-md $spacing-lg;
+        font-size: $font-sm;
+        height: 44px;
+        min-width: 100px;
+
+        &.ripple-button--icon-only {
+            width: 44px;
+            min-width: 44px;
+            padding: $spacing-md;
+        }
+    }
+
+    &--large {
+        padding: $spacing-lg $spacing-xl;
+        font-size: $font-lg;
+        height: 52px;
+        min-width: 120px;
+
+        &.ripple-button--icon-only {
+            width: 52px;
+            min-width: 52px;
+            padding: $spacing-lg;
+        }
+    }
+
+    // Variant styles
+    &--primary {
+        background-color: $primary-color;
+        color: white;
+
+        &:hover {
+            background: $primary-600;
+            color: white;
+        }
+    }
+
+    &--secondary {
+        background-color: $secondary-color;
+        color: white;
+
+    }
+
+    &--outline {
+        background-color: transparent;
+        color: $primary-color;
+        border: 1px solid $primary-color;
+
+    }
+
+    &--ghost {
+        background-color: transparent;
+        color: $primary-color;
+
+    }
+
+    &--success {
+        background-color: $success-color;
+        color: white;
+
+    }
+
+    &--warning {
+        background-color: $warning-color;
+        color: white;
+
+    }
+
+    &--danger {
+        background-color: $error-color;
+        color: white;
+
+    }
+
+    // States
+    &--disabled {
+        background-color: $bg-tertiary;
+        color: $text-muted;
+        cursor: not-allowed;
+        transform: none !important;
+        box-shadow: none !important;
+
+        &.ripple-button--outline {
+            background-color: transparent;
+            border-color: $border-light;
+            color: $text-muted;
+        }
+
+        &.ripple-button--ghost {
+            background-color: transparent;
+            color: $text-muted;
+        }
+    }
+
+    &--loading {
+        cursor: not-allowed;
+        // color: transparent;
+    }
+
+    // Icon styles
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        &--text {
+            font-size: 1.2em;
+        }
+    }
+
+    &__text {
+        display: flex;
+        align-items: center;
+        transition: opacity $transition-fast;
+        gap: $spacing-xs;
+    }
+
+    &__spinner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: ripple-spin 1s linear infinite;
+        }
+    }
+
+    // Ripple effect
+    .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: scale(0);
+        animation: ripple-animation 0.6s linear;
+        pointer-events: none;
+    }
+}
+
+@keyframes ripple-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ripple-animation {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+// Responsive adjustments
+@media (max-width: $breakpoint-sm) {
+    .btn {
+        &--small {
+            height: 32px;
+            padding: $spacing-xs $spacing-sm;
+            font-size: $font-xs;
+            min-width: 70px;
+        }
+
+        &--medium {
+            height: 40px;
+            padding: $spacing-sm $spacing-md;
+            font-size: $font-sm;
+            min-width: 90px;
+        }
+
+        &--large {
+            height: 48px;
+            padding: $spacing-md $spacing-lg;
+            font-size: $font-base;
+            min-width: 110px;
+        }
+    }
+
+    .ripple-button {
+        &--small {
+            height: 32px;
+            padding: $spacing-xs $spacing-sm;
+            font-size: $font-xs;
+            min-width: 70px;
+
+            &.ripple-button--icon-only {
+                width: 32px;
+                min-width: 32px;
+                padding: $spacing-xs;
+            }
+        }
+
+        &--medium {
+            height: 40px;
+            padding: $spacing-sm $spacing-md;
+            font-size: $font-xs;
+            min-width: 90px;
+
+            &.ripple-button--icon-only {
+                width: 40px;
+                min-width: 40px;
+                padding: $spacing-sm;
+            }
+        }
+
+        &--large {
+            height: 48px;
+            padding: $spacing-md $spacing-lg;
+            font-size: $font-base;
+            min-width: 110px;
+
+            &.ripple-button--icon-only {
+                width: 48px;
+                min-width: 48px;
+                padding: $spacing-md;
+            }
+        }
+    }
+}

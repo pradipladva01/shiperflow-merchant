@@ -1,0 +1,123 @@
+/* ================================
+   Order Cancelled (Buyer) Screen
+================================ */
+
+.order_cancelled_wrapper {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg;
+  background-color: #f9fafb;
+}
+
+.order_cancelled_card {
+  background: #ffffff;
+  max-width: 520px;
+  width: 100%;
+  padding: $spacing-2xl;
+  border-radius: 12px;
+  text-align: center;
+  animation: fadeInScale $transition-normal ease-in-out;
+}
+
+.order_cancelled_card svg {
+  margin-bottom: $spacing-md;
+}
+
+/* Title */
+.order_cancelled_card h2 {
+  font-size: $font-2xl; // matches h3 scale
+  font-weight: $font-semibold;
+  line-height: $leading-tight;
+  color: $text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+/* Message */
+.cancel_message {
+  font-size: $font-sm;
+  line-height: $leading-relaxed;
+  color: $text-secondary;
+  margin-bottom: $spacing-lg;
+}
+
+.cancel_message strong {
+  font-weight: $font-semibold;
+  color: $error-color;
+}
+
+/* Details Box */
+.cancel_details {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: $spacing-md;
+  text-align: left;
+  margin-bottom: $spacing-lg;
+}
+
+.cancel_details > div {
+  display: flex;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-sm;
+}
+
+.cancel_details > div:last-child {
+  margin-bottom: 0;
+}
+
+/* Labels */
+.cancel_details .label {
+  font-size: $font-sm;
+  font-weight: $font-medium;
+  line-height: $leading-normal;
+  color: darken($error-color, 10%);
+  min-width: 110px;
+}
+
+/* Values */
+.cancel_details .value {
+  font-size: $font-xs;
+  line-height: $leading-normal;
+  color: $text-primary;
+  word-break: break-word;
+}
+
+/* ================================
+   Animations
+================================ */
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ================================
+   Responsive
+================================ */
+
+@media (max-width: $breakpoint-sm) {
+  .order_cancelled_card {
+    padding: $spacing-lg;
+  }
+
+  .order_cancelled_card h2 {
+    font-size: $font-xl;
+  }
+
+  .cancel_details .label {
+    min-width: 90px;
+    font-size: $font-xs;
+  }
+
+  .cancel_message {
+    font-size: $font-xs;
+  }
+}

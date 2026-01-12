@@ -1,0 +1,475 @@
+// ===========================================
+// Vendor Service Providers Card Design
+// ===========================================
+
+.vendor_service_providers_card {
+    .page_header {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-md;
+        margin-bottom: $spacing-xl;
+
+        h1 {
+            font-size: $font-3xl;
+            font-weight: $font-bold;
+            color: $text-primary;
+            margin: 0;
+        }
+    }
+
+    .filters_section {
+        display: flex;
+        align-items: center;
+        gap: $spacing-md;
+        margin-bottom: $spacing-2xl;
+        flex-wrap: wrap;
+
+        .search_container {
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+
+            .search_icon {
+                position: absolute;
+                left: $spacing-md;
+                top: 50%;
+                transform: translateY(-50%);
+                color: $text-muted;
+                z-index: 1;
+            }
+
+            .search_input {
+                width: 100%;
+                padding: $spacing-md $spacing-md $spacing-md $spacing-5xl;
+                border: 1px solid $border-secondary;
+                border-radius: $radius-md;
+                font-size: $font-base;
+                background: $bg-primary;
+                color: $text-primary;
+                transition: all $transition-fast;
+
+                &:focus {
+                    outline: none;
+                    border-color: $primary-500;
+                    box-shadow: 0 0 0 3px rgba($primary-500, 0.1);
+                }
+
+                &::placeholder {
+                    color: $text-muted;
+                }
+            }
+        }
+
+        .category_select,
+        .popular_select {
+            min-width: 180px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: $breakpoint-md) {
+            flex-direction: column;
+
+            .search_container,
+            .category_select,
+            .popular_select {
+                width: 100%;
+                min-width: 100%;
+            }
+        }
+    }
+
+    .services_tabs {
+        .setting_scroll {
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: $spacing-sm;
+                margin: 0 0 $spacing-xl 0;
+                padding: 0;
+                list-style: none;
+                border-bottom: none;
+
+                .nav-item {
+                    .nav-link {
+                        background-color: $bg-primary;
+                        border: 1px solid $border-secondary;
+                        color: $text-secondary;
+                        padding: $spacing-md $spacing-xl;
+                        border-radius: $radius-lg;
+                        font-size: $font-sm;
+                        font-weight: $font-medium;
+                        cursor: pointer;
+                        text-decoration: none;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: $spacing-sm;
+                        transition: all $transition-fast;
+
+                        &:hover {
+                            background-color: $primary-50;
+                            border-color: $primary-200;
+                            color: $primary-600;
+                        }
+
+                        &.active {
+                            background-color: $primary-500;
+                            border-color: $primary-500;
+                            color: $bg-primary;
+
+                            .tab_count {
+                                background-color: rgba(255, 255, 255, 0.2);
+                                color: $bg-primary;
+                            }
+                        }
+
+                        .tab_count {
+                            background-color: $primary-100;
+                            color: $primary-600;
+                            width: 24px;
+                            height: 24px;
+                            border-radius: $radius-full;
+                            font-size: $font-xs;
+                            font-weight: $font-semibold;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            margin-left: $spacing-xs;
+                            padding: 0;
+                        }
+
+                        &:focus {
+                            outline: none;
+                        }
+                    }
+                }
+            }
+        }
+
+        .tab_content {
+            .tab-pane {
+                display: none;
+
+                &.show.active {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    .services_cards_container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        gap: $spacing-xl;
+
+        @media (max-width: $breakpoint-lg) {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: $spacing-xl;
+        }
+
+        @media (max-width: $breakpoint-md) {
+            grid-template-columns: 1fr;
+            gap: $spacing-lg;
+        }
+    }
+
+    .service_card {
+        background: $bg-primary;
+        border: 1px solid $border-secondary;
+        border-radius: $radius-2xl;
+        padding: $spacing-xl;
+        transition: all $transition-normal;
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-lg;
+
+        .service_card_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: $spacing-md;
+
+            .service_category {
+                display: flex;
+                align-items: center;
+                gap: $spacing-xs;
+                padding: $spacing-xs $spacing-md;
+                background: $gray-100;
+                border-radius: $radius-md;
+                font-size: $font-sm;
+                font-weight: $font-medium;
+                color: $text-secondary;
+
+                svg {
+                    color: $primary-500;
+                    flex-shrink: 0;
+                }
+            }
+
+            .service_badges {
+                display: flex;
+                gap: $spacing-xs;
+                align-items: flex-end;
+
+                .popular_badge,
+                .trending_badge {
+                    font-size: $font-xs;
+                    font-weight: $font-semibold;
+                    padding: $spacing-xs $spacing-sm;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 4px;
+                }
+
+                .trending_badge {
+                    svg {
+                        width: 12px;
+                        height: 12px;
+                    }
+                }
+            }
+        }
+
+        .service_card_body {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing-md;
+
+            .service_title {
+                font-size: $font-xl;
+                font-weight: $font-bold;
+                color: $text-primary;
+                margin: 0 0 $spacing-sm 0;
+                line-height: $leading-tight;
+            }
+
+            .service_description {
+                font-size: $font-sm;
+                color: $text-secondary;
+                margin: 0 0 $spacing-lg 0;
+                line-height: $leading-relaxed;
+            }
+
+            .service_metrics {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: $spacing-md;
+                margin-bottom: $spacing-lg;
+                padding: $spacing-md;
+                background: $gray-50;
+                border-radius: $radius-lg;
+
+                .metric_item {
+                    display: flex;
+                    align-items: center;
+                    gap: $spacing-xs;
+                    font-size: $font-sm;
+                    font-weight: $font-medium;
+                    color: $text-primary;
+
+                    svg {
+                        flex-shrink: 0;
+
+                        &.star_icon {
+                            color: #fbbf24;
+                            fill: #fbbf24;
+                        }
+
+                        &.users_icon {
+                            color: #60a5fa;
+                        }
+
+                        &.clock_icon {
+                            color: $success-600;
+                        }
+
+                        &.price_icon {
+                            color: #a78bfa;
+                        }
+                    }
+                }
+
+                @media (max-width: $breakpoint-sm) {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .service_deliverables {
+                margin-bottom: $spacing-lg;
+
+                h4 {
+                    font-size: $font-sm;
+                    font-weight: $font-semibold;
+                    color: $text-primary;
+                    margin: 0 0 $spacing-sm 0;
+                }
+
+                .deliverables_list {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: $spacing-xs;
+
+                    li {
+                        display: flex;
+                        align-items: center;
+                        gap: $spacing-xs;
+                        font-size: $font-sm;
+                        color: $text-secondary;
+
+                        .check_icon {
+                            color: $success-500;
+                            flex-shrink: 0;
+                        }
+                    }
+                }
+            }
+
+            .service_advisor {
+                display: flex;
+                align-items: center;
+                gap: $spacing-md;
+                padding-top: $spacing-md;
+                border-top: 1px solid $border-light;
+
+                .advisor_avatar {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: $radius-full;
+                    background: linear-gradient(135deg, $primary-400, $primary-600);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+
+                    span {
+                        font-size: $font-sm;
+                        font-weight: $font-bold;
+                        color: white;
+                    }
+                }
+
+                .advisor_info {
+                    flex: 1;
+                    min-width: 0;
+
+                    .advisor_name {
+                        font-size: $font-sm;
+                        font-weight: $font-semibold;
+                        color: $text-primary;
+                        margin: 0 0 $spacing-xs 0;
+                    }
+
+                    .advisor_role {
+                        font-size: $font-xs;
+                        color: $text-secondary;
+                        font-weight: $font-normal;
+                    }
+                }
+            }
+        }
+
+        .service_card_footer {
+            display: flex;
+            gap: $spacing-sm;
+            padding-top: $spacing-md;
+            border-top: 1px solid $border-light;
+
+            .compare_button,
+            .book_button {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: $spacing-xs;
+            }
+
+            .book_button {
+                background: $primary-500;
+                color: white;
+
+                &:hover {
+                    background: $primary-600;
+                }
+            }
+
+            @media (max-width: $breakpoint-sm) {
+                flex-direction: column;
+
+                .compare_button,
+                .book_button {
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    .no_services_state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: $spacing-5xl $spacing-xl;
+        text-align: center;
+        border-radius: $radius-xl;
+        border: 2px dashed $border-light;
+        min-height: 300px;
+
+        svg {
+            margin-bottom: $spacing-lg;
+            color: $primary-300;
+            opacity: 0.8;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        h3 {
+            font-size: $font-2xl;
+            font-weight: $font-semibold;
+            color: $text-primary;
+            margin: 0 0 $spacing-sm 0;
+            line-height: $leading-tight;
+        }
+
+        p {
+            font-size: $font-base;
+            margin: 0;
+            color: $text-secondary;
+            line-height: $leading-relaxed;
+            max-width: 400px;
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Responsive Design
+@media (max-width: $breakpoint-lg) {
+    .vendor_service_providers_card {
+        .page_header {
+            .header_title_section {
+                h1 {
+                    font-size: $font-2xl;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: $breakpoint-md) {
+    .vendor_service_providers_card {
+        .service_card {
+            padding: $spacing-lg;
+        }
+    }
+}

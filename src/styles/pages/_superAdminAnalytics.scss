@@ -1,0 +1,821 @@
+@import '../utils/variables';
+
+.analytics_dashboard {
+
+    .page_header {
+
+        .header_right {
+            display: flex;
+            align-items: center;
+            gap: $spacing-lg;
+
+            .option_select {
+                min-width: 180px;
+            }
+
+            .export_btn {
+                display: flex;
+                align-items: center;
+                gap: $spacing-sm;
+            }
+        }
+    }
+
+    .kpi_cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: $spacing-2xl;
+        margin-bottom: $spacing-3xl;
+
+        .kpi_card {
+            background-color: $bg-primary;
+            border: 1px solid $border-secondary;
+            border-radius: $radius-xl;
+            padding: $spacing-2xl;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            box-shadow: $shadow-sm;
+            transition: all $transition-normal;
+
+            &:hover {
+                box-shadow: $shadow-md;
+                transform: translateY(-2px);
+            }
+
+            .kpi_content {
+                flex: 1;
+
+                h6 {
+                    font-size: $font-sm;
+                    font-weight: $font-medium;
+                    color: $text-secondary;
+                    margin: 0 0 $spacing-md 0;
+                }
+
+                h3 {
+                    font-size: $font-3xl;
+                    font-weight: $font-bold;
+                    color: $text-primary;
+                    margin: 0 0 $spacing-md 0;
+                }
+
+                .kpi_trend {
+                    display: flex;
+                    align-items: center;
+                    gap: $spacing-xs;
+                    font-size: $font-sm;
+
+                    &.positive {
+                        color: $success-600;
+                    }
+
+                    &.negative {
+                        color: #FFA07A;
+                    }
+
+                    .trend-up {
+                        color: $success-600;
+                    }
+
+                    .trend-down {
+                        color: #FFA07A;
+                    }
+
+                    .trend_text {
+                        color: $text-muted;
+                    }
+                }
+            }
+
+            .kpi_icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 64px;
+                height: 64px;
+                border-radius: $radius-full;
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    .analytics_tabs {
+        padding: $spacing-xl;
+        border: 1px solid $border-primary;
+        border-radius: $radius-2xl;
+        background-color: $bg-primary;
+
+        .setting_scroll {
+
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: $spacing-sm;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+
+                .nav-item {
+                    .nav-link {
+                        background-color: $bg-primary;
+                        border: 1px solid $border-secondary;
+                        color: $text-secondary;
+                        padding: $spacing-md $spacing-xl;
+                        border-radius: $radius-lg;
+                        font-size: $font-sm;
+                        font-weight: $font-medium;
+                        cursor: pointer;
+                        text-decoration: none;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: $spacing-sm;
+
+                        &:hover {
+                            background-color: $primary-50;
+                            border-color: $primary-200;
+                            color: $primary-600;
+                        }
+
+                        &.active {
+                            background-color: $primary-500;
+                            border-color: $primary-500;
+                            color: $bg-primary;
+                        }
+
+                        &:focus {
+                            outline: none;
+                        }
+                    }
+                }
+            }
+        }
+
+        .tab_content {
+            .tab-pane {
+                display: none;
+
+                &.show.active {
+                    display: block;
+                }
+            }
+        }
+
+        .tab-content {
+            margin-top: $spacing-xl;
+        }
+
+        .analytics_content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: $spacing-3xl;
+            margin-bottom: $spacing-3xl;
+        }
+
+        .session_metrics_section {
+            margin-top: $spacing-3xl;
+            padding-top: $spacing-3xl;
+            border-top: 1px solid $border-primary;
+
+            h3 {
+                font-size: $font-2xl;
+                font-weight: $font-bold;
+                color: $text-primary;
+                margin: 0 0 $spacing-lg 0;
+            }
+
+            .metrics_grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: $spacing-2xl;
+
+                .metric_item {
+                    .metric_label {
+                        font-size: $font-sm;
+                        color: $text-secondary;
+                        margin-bottom: $spacing-xs;
+                    }
+
+                    .metric_value {
+                        font-size: $font-xl;
+                        font-weight: $font-bold;
+                        color: $text-primary;
+                        margin-bottom: $spacing-md;
+                    }
+
+                    .metric_progress {
+                        height: 8px;
+                        background-color: $gray-200;
+                        border-radius: $radius-lg;
+                        overflow: hidden;
+
+                        .progress_fill {
+                            height: 100%;
+                            transition: width $transition-normal;
+                            background-color: $primary-500;
+                        }
+                    }
+                }
+            }
+        }
+
+        .tab_content_placeholder {
+            padding: $spacing-4xl;
+            text-align: center;
+            font-size: $font-lg;
+            color: $text-secondary;
+        }
+
+        .revenue_analytics_section,
+        .revenue_breakdown_section,
+        .user_growth_section,
+        .user_distribution_section,
+        .platform_performance_section,
+        .kpi_section,
+        .revenue_trend_section,
+        .top_advisors_section {
+            background-color: $bg-primary;
+            border: 1px solid $border-secondary;
+            border-radius: $radius-xl;
+            padding: $spacing-2xl;
+            box-shadow: $shadow-sm;
+
+            h3 {
+                font-size: $font-2xl;
+                font-weight: $font-bold;
+                color: $text-primary;
+                margin: 0 0 $spacing-lg 0;
+            }
+
+            .chart_placeholder {
+                background-color: $bg-secondary;
+                border: 1px solid $border-primary;
+                border-radius: $radius-lg;
+                padding: $spacing-4xl;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: $spacing-lg;
+
+                .chart_icon {
+                    font-size: 48px;
+                    margin-bottom: $spacing-md;
+                }
+
+                p {
+                    font-size: $font-sm;
+                    color: $text-secondary;
+                    margin: 0;
+                }
+            }
+
+            .revenue_table {
+                .revenue_row {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: $spacing-md 0;
+                    border-bottom: 1px solid $border-primary;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    .revenue_month {
+                        font-size: $font-base;
+                        color: $text-secondary;
+                        font-weight: $font-normal;
+                    }
+
+                    .revenue_amount {
+                        font-size: $font-base;
+                        font-weight: $font-bold;
+                        color: $text-primary;
+                    }
+                }
+            }
+
+            .advisors_list {
+                display: flex;
+                flex-direction: column;
+                gap: $spacing-lg;
+
+                .advisor_item {
+                    display: flex;
+                    align-items: center;
+                    gap: $spacing-lg;
+                    padding: $spacing-md 0;
+
+                    .advisor_rank {
+                        width: 36px;
+                        height: 36px;
+                        border-radius: $radius-full;
+                        background-color: $gray-100;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: $font-sm;
+                        font-weight: $font-bold;
+                        color: $text-secondary;
+                        flex-shrink: 0;
+                    }
+
+                    .advisor_info {
+                        flex: 1;
+
+                        .advisor_name {
+                            font-size: $font-base;
+                            font-weight: $font-bold;
+                            color: $text-primary;
+                            margin-bottom: $spacing-xs;
+                        }
+
+                        .advisor_sessions {
+                            font-size: $font-sm;
+                            color: $text-muted;
+                        }
+                    }
+
+                    .advisor_stats {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-end;
+                        gap: $spacing-xs;
+
+                        .advisor_revenue {
+                            font-size: $font-base;
+                            font-weight: $font-bold;
+                            color: $text-primary;
+                        }
+
+                        .advisor_rating {
+                            display: flex;
+                            align-items: center;
+                            gap: $spacing-xs;
+                            font-size: $font-sm;
+                            color: $text-muted;
+
+                            .star_icon {
+                                width: 14px;
+                                height: 14px;
+                                flex-shrink: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Revenue Analytics Styles
+        .revenue_metrics,
+        .user_growth_metrics,
+        .performance_metrics {
+            display: flex;
+            gap: $spacing-xl;
+            margin-top: $spacing-lg;
+
+            .revenue_metric,
+            .growth_metric,
+            .performance_metric {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: $spacing-xs;
+
+                .metric_label {
+                    font-size: $font-sm;
+                    color: $text-secondary;
+                }
+
+                .metric_value {
+                    font-size: $font-xl;
+                    font-weight: $font-bold;
+                    color: $text-primary;
+
+                    &.positive {
+                        color: $success-600;
+                    }
+                }
+            }
+        }
+
+        // Revenue Breakdown List
+        .revenue_list {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing-md;
+
+            .revenue_item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: $spacing-md 0;
+
+                &.total {
+                    border-top: 2px solid $border-primary;
+                    margin-top: $spacing-sm;
+                    padding-top: $spacing-lg;
+                    font-weight: $font-bold;
+                }
+
+                .revenue_category {
+                    font-size: $font-base;
+                    color: $text-secondary;
+                }
+
+                .revenue_amount {
+                    font-size: $font-base;
+                    font-weight: $font-bold;
+                    color: $text-primary;
+                }
+            }
+        }
+
+        // User Distribution Styles
+        .distribution_list {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing-xl;
+
+            .distribution_item {
+                .distribution_header {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: $spacing-sm;
+
+                    .distribution_category {
+                        font-size: $font-base;
+                        font-weight: $font-semibold;
+                        color: $text-primary;
+                    }
+
+                    .distribution_count {
+                        font-size: $font-base;
+                        color: $text-secondary;
+                    }
+                }
+
+                .distribution_bar {
+                    height: 8px;
+                    background-color: $gray-200;
+                    border-radius: $radius-lg;
+                    overflow: hidden;
+
+                    .distribution_fill {
+                        height: 100%;
+                        border-radius: $radius-lg;
+                        transition: width $transition-normal;
+                    }
+                }
+            }
+        }
+
+        // KPI Section Styles
+        .kpi_list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: $spacing-lg;
+
+            .kpi_badge {
+                display: flex;
+                flex-direction: column;
+                padding: $spacing-lg;
+                border-radius: $radius-lg;
+                gap: $spacing-xs;
+
+                .kpi_label {
+                    font-size: $font-sm;
+                    font-weight: $font-medium;
+                    opacity: 0.8;
+                }
+
+                .kpi_value {
+                    font-size: $font-2xl;
+                    font-weight: $font-bold;
+                }
+            }
+        }
+
+        .tab_content_placeholder {
+            padding: $spacing-4xl;
+            text-align: center;
+            font-size: $font-lg;
+            color: $text-secondary;
+        }
+
+        .session_metrics_section {
+            margin-top: $spacing-3xl;
+            padding-top: $spacing-3xl;
+            border-top: 1px solid $border-primary;
+
+            h3 {
+                font-size: $font-2xl;
+                font-weight: $font-bold;
+                color: $text-primary;
+                margin: 0 0 $spacing-lg 0;
+            }
+
+            .metrics_grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: $spacing-2xl;
+
+                .metric_item {
+                    .metric_label {
+                        font-size: $font-sm;
+                        color: $text-secondary;
+                        margin-bottom: $spacing-xs;
+                    }
+
+                    .metric_value {
+                        font-size: $font-xl;
+                        font-weight: $font-bold;
+                        color: $text-primary;
+                        margin-bottom: $spacing-md;
+                    }
+
+                    .metric_progress {
+                        height: 8px;
+                        background-color: $gray-200;
+                        border-radius: $radius-lg;
+                        overflow: hidden;
+
+                        .progress_fill {
+                            height: 100%;
+                            transition: width $transition-normal;
+                            background-color: $primary-500;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Responsive Design
+@media (max-width: $breakpoint-lg) {
+    .analytics_dashboard {
+        padding: $spacing-2xl;
+
+        .analytics_header {
+            flex-direction: column;
+            gap: $spacing-xl;
+
+            .header_right {
+                width: 100%;
+
+                .option_select {
+                    flex: 1;
+                }
+            }
+        }
+
+        .kpi_cards {
+            grid-template-columns: repeat(2, 1fr);
+            gap: $spacing-lg;
+        }
+
+        .analytics_tabs {
+            padding: $spacing-2xl;
+
+            .analytics_content {
+                grid-template-columns: 1fr;
+                gap: $spacing-2xl;
+            }
+
+            .revenue_trend_section,
+            .top_advisors_section,
+            .revenue_analytics_section,
+            .revenue_breakdown_section,
+            .user_growth_section,
+            .user_distribution_section,
+            .platform_performance_section,
+            .kpi_section {
+                padding: $spacing-lg;
+            }
+
+            .kpi_list {
+                grid-template-columns: 1fr;
+            }
+
+            .session_metrics_section {
+                .metrics_grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: $breakpoint-md) {
+    .analytics_dashboard {
+        padding: $spacing-lg;
+
+        .analytics_header {
+            .header_left {
+                h1 {
+                    font-size: $font-2xl;
+                }
+
+                p {
+                    font-size: $font-sm;
+                }
+            }
+
+            .header_right {
+                flex-direction: column;
+                width: 100%;
+                gap: $spacing-md;
+
+                .option_select,
+                .export_btn {
+                    width: 100%;
+                }
+            }
+        }
+
+        .kpi_cards {
+            grid-template-columns: 1fr;
+            gap: $spacing-lg;
+
+            .kpi_card {
+                .kpi_content {
+                    h3 {
+                        font-size: $font-2xl;
+                    }
+                }
+
+                .kpi_icon {
+                    width: 48px;
+                    height: 48px;
+
+                    svg {
+                        width: 24px;
+                        height: 24px;
+                    }
+                }
+            }
+        }
+
+        .analytics_tabs {
+            padding: $spacing-lg;
+
+            .tab_buttons {
+                flex-wrap: wrap;
+                gap: $spacing-sm;
+
+                .tab_button {
+                    padding: $spacing-sm $spacing-md;
+                    font-size: $font-sm;
+                }
+            }
+
+            .revenue_trend_section,
+            .top_advisors_section {
+                padding: $spacing-md;
+
+                h3 {
+                    font-size: $font-xl;
+                }
+
+                .advisor_item {
+                    gap: $spacing-md;
+
+                    .advisor_rank {
+                        width: 32px;
+                        height: 32px;
+                    }
+                }
+            }
+
+            .session_metrics_section {
+                .metrics_grid {
+                    grid-template-columns: 1fr;
+                    gap: $spacing-lg;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: $breakpoint-sm) {
+    .analytics_dashboard {
+        padding: $spacing-md;
+
+        .kpi_cards {
+            .kpi_card {
+                padding: $spacing-lg;
+
+                .kpi_content {
+                    h3 {
+                        font-size: $font-xl;
+                    }
+                }
+
+                .kpi_icon {
+                    width: 40px;
+                    height: 40px;
+
+                    svg {
+                        width: 20px;
+                        height: 20px;
+                    }
+                }
+            }
+        }
+
+        .analytics_tabs {
+            padding: $spacing-md;
+
+            .revenue_trend_section,
+            .top_advisors_section,
+            .revenue_analytics_section,
+            .revenue_breakdown_section,
+            .user_growth_section,
+            .user_distribution_section,
+            .platform_performance_section,
+            .kpi_section {
+                padding: $spacing-md;
+
+                h3 {
+                    font-size: $font-lg;
+                }
+            }
+
+            .revenue_metrics,
+            .user_growth_metrics,
+            .performance_metrics {
+                flex-direction: column;
+                gap: $spacing-md;
+
+                .revenue_metric,
+                .growth_metric,
+                .performance_metric {
+                    .metric_value {
+                        font-size: $font-lg;
+                    }
+                }
+            }
+
+            .kpi_list {
+                grid-template-columns: 1fr;
+                gap: $spacing-md;
+
+                .kpi_badge {
+                    padding: $spacing-md;
+
+                    .kpi_value {
+                        font-size: $font-xl;
+                    }
+                }
+            }
+
+            .revenue_trend_section .chart_placeholder,
+            .top_advisors_section .chart_placeholder,
+            .revenue_analytics_section .chart_placeholder,
+            .user_growth_section .chart_placeholder,
+            .platform_performance_section .chart_placeholder {
+                padding: $spacing-2xl;
+
+                .chart_icon {
+                    font-size: 36px;
+                }
+            }
+
+            .advisor_item {
+                gap: $spacing-sm;
+
+                .advisor_rank {
+                    width: 28px;
+                    height: 28px;
+                    font-size: $font-xs;
+                }
+
+                .advisor_name {
+                    font-size: $font-sm;
+                }
+
+                .advisor_sessions {
+                    font-size: $font-xs;
+                }
+
+                .advisor_revenue {
+                    font-size: $font-sm;
+                }
+            }
+        }
+
+        .session_metrics_section {
+            .metrics_grid {
+                gap: $spacing-md;
+
+                .metric_item {
+                    .metric_value {
+                        font-size: $font-lg;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,361 @@
+// ===========================================
+// Typography
+// ===========================================
+
+// Note: Google Fonts are loaded in index.html for better performance
+
+// Base typography
+body {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: $text-primary;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// Headings
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+}
+
+h1 {
+    font-size: $font-4xl;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: $font-3xl;
+    font-weight: 700;
+}
+
+h3 {
+    font-size: $font-2xl;
+    font-weight: 600;
+}
+
+h4 {
+    font-size: $font-xl;
+    font-weight: 600;
+}
+
+h5 {
+    font-size: $font-lg;
+    font-weight: 600;
+}
+
+h6 {
+    font-size: $font-base;
+    font-weight: 600;
+}
+
+// Paragraphs
+p {
+    font-size: $font-base;
+    line-height: $leading-normal;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+}
+
+// Links
+a {
+    color: $primary-color;
+    text-decoration: none;
+    transition: color $transition-normal;
+
+    &:hover,
+    &:focus {
+        color: darken($primary-color, 10%);
+        text-decoration: underline;
+    }
+
+    &:active {
+        color: darken($primary-color, 20%);
+    }
+}
+
+// Lists
+ul,
+ol {
+    margin-bottom: $spacing-md;
+    padding-left: $spacing-lg;
+}
+
+ul {
+    list-style-type: disc;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+li {
+    margin-bottom: $spacing-xs;
+    line-height: $leading-normal;
+}
+
+// Text utilities
+.text-primary {
+    color: $text-primary !important;
+}
+
+.text-secondary {
+    color: $text-secondary !important;
+}
+
+.text-muted {
+    color: $text-muted !important;
+}
+
+.text-light {
+    color: $text-light !important;
+}
+
+.text-success {
+    color: $success-color !important;
+}
+
+.text-warning {
+    color: $warning-color !important;
+}
+
+.text-danger {
+    color: $error-color !important;
+}
+
+.text-info {
+    color: $info-color !important;
+}
+
+// Font weight utilities
+.font-light {
+    font-weight: $font-light !important;
+}
+
+.font-normal {
+    font-weight: $font-normal !important;
+}
+
+.font-medium {
+    font-weight: $font-medium !important;
+}
+
+.font-semibold {
+    font-weight: $font-semibold !important;
+}
+
+.font-bold {
+    font-weight: $font-bold !important;
+}
+
+// Font size utilities
+.text-xs {
+    font-size: $font-xs !important;
+}
+
+.text-sm {
+    font-size: $font-sm !important;
+}
+
+.text-base {
+    font-size: $font-base !important;
+}
+
+.text-lg {
+    font-size: $font-lg !important;
+}
+
+.text-xl {
+    font-size: $font-xl !important;
+}
+
+.text-2xl {
+    font-size: $font-2xl !important;
+}
+
+.text-3xl {
+    font-size: $font-3xl !important;
+}
+
+.text-4xl {
+    font-size: $font-4xl !important;
+}
+
+// Line height utilities
+.leading-tight {
+    line-height: $leading-tight !important;
+}
+
+.leading-normal {
+    line-height: $leading-normal !important;
+}
+
+.leading-relaxed {
+    line-height: $leading-relaxed !important;
+}
+
+// Text alignment utilities
+.text-left {
+    text-align: left !important;
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+.text-justify {
+    text-align: justify !important;
+}
+
+// Text decoration utilities
+.underline {
+    text-decoration: underline !important;
+}
+
+.no-underline {
+    text-decoration: none !important;
+}
+
+.line-through {
+    text-decoration: line-through !important;
+}
+
+// Text transform utilities
+.uppercase {
+    text-transform: uppercase !important;
+}
+
+.lowercase {
+    text-transform: lowercase !important;
+}
+
+.capitalize {
+    text-transform: capitalize !important;
+}
+
+.normal-case {
+    text-transform: none !important;
+}
+
+// Text overflow utilities
+.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.overflow-ellipsis {
+    text-overflow: ellipsis;
+}
+
+.overflow-clip {
+    text-overflow: clip;
+}
+
+// White space utilities
+.whitespace-normal {
+    white-space: normal !important;
+}
+
+.whitespace-nowrap {
+    white-space: nowrap !important;
+}
+
+.whitespace-pre {
+    white-space: pre !important;
+}
+
+.whitespace-pre-line {
+    white-space: pre-line !important;
+}
+
+.whitespace-pre-wrap {
+    white-space: pre-wrap !important;
+}
+
+// Word break utilities
+.break-normal {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.break-words {
+    overflow-wrap: break-word;
+}
+
+.break-all {
+    word-break: break-all;
+}
+
+// Letter spacing utilities
+.tracking-tighter {
+    letter-spacing: -0.05em !important;
+}
+
+.tracking-tight {
+    letter-spacing: -0.025em !important;
+}
+
+.tracking-normal {
+    letter-spacing: 0em !important;
+}
+
+.tracking-wide {
+    letter-spacing: 0.025em !important;
+}
+
+.tracking-wider {
+    letter-spacing: 0.05em !important;
+}
+
+.tracking-widest {
+    letter-spacing: 0.1em !important;
+}
+
+// Responsive typography
+@media (max-width: $breakpoint-sm) {
+    h1 {
+        font-size: $font-3xl;
+    }
+
+    h2 {
+        font-size: $font-2xl;
+    }
+
+    h3 {
+        font-size: $font-xl;
+    }
+
+    h4 {
+        font-size: $font-lg;
+    }
+
+    h5 {
+        font-size: $font-base;
+    }
+
+    h6 {
+        font-size: $font-sm;
+    }
+}
+
+@media (max-width: $breakpoint-md) {
+    body {
+        font-size: 14px;
+        line-height: 22px;
+    }
+}

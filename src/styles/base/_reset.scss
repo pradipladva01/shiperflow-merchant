@@ -1,0 +1,615 @@
+// ===========================================
+// CSS Reset
+// ===========================================
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    background: #f8f9fa;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// Remove default margins
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+dl,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+}
+
+// Remove list styles
+ol,
+ul {
+    list-style: none;
+}
+
+// Remove default table styles
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+// Remove default button styles
+button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    outline: inherit;
+}
+
+// Remove default input styles
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+// Remove default link styles
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+// Remove default image styles
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+// Remove default fieldset styles
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+// Remove default legend styles
+legend {
+    padding: 0;
+}
+
+// Remove default details styles
+details {
+    display: block;
+}
+
+// Remove default summary styles
+summary {
+    display: list-item;
+}
+
+// Remove default progress styles
+progress {
+    vertical-align: baseline;
+}
+
+// Remove default meter styles
+meter {
+    vertical-align: baseline;
+}
+
+// Remove default template styles
+template {
+    display: none;
+}
+
+// Remove default hidden styles
+[hidden] {
+    display: none !important;
+}
+
+// Remove default focus styles
+:focus {
+    outline: none;
+}
+
+// Remove default placeholder styles
+::placeholder {
+    color: inherit;
+    opacity: 1;
+}
+
+// Remove default autofill styles
+:-webkit-autofill,
+:-webkit-autofill:hover,
+:-webkit-autofill:focus,
+:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    -webkit-text-fill-color: inherit !important;
+}
+
+// Remove default number input styles
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+// Remove default search input styles
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+}
+
+// Remove default file input styles
+input[type="file"]::-webkit-file-upload-button {
+    -webkit-appearance: none;
+    background: none;
+    border: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+// Remove default range input styles
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-track {
+    background: transparent;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+input[type="range"]::-moz-range-track {
+    background: transparent;
+}
+
+input[type="range"]::-moz-range-thumb {
+    background: transparent;
+    cursor: pointer;
+    border: none;
+}
+
+// Remove default color input styles
+input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+// Remove default date input styles
+input[type="date"]::-webkit-calendar-picker-indicator {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+// Remove default time input styles
+input[type="time"]::-webkit-calendar-picker-indicator {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+// Remove default datetime input styles
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+// Remove default month input styles
+input[type="month"]::-webkit-calendar-picker-indicator {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+// Remove default week input styles
+input[type="week"]::-webkit-calendar-picker-indicator {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+// Remove default checkbox styles
+input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+// Remove default radio styles
+input[type="radio"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+// Remove default select styles
+select {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+// Remove default textarea styles
+textarea {
+    resize: none;
+    overflow: auto;
+}
+
+// Remove default iframe styles
+iframe {
+    border: none;
+}
+
+// Remove default object styles
+object,
+embed {
+    border: none;
+}
+
+// Remove default area styles
+area {
+    cursor: pointer;
+}
+
+// Remove default map styles
+map {
+    display: block;
+}
+
+// Remove default param styles
+param {
+    display: none;
+}
+
+// Remove default source styles
+source {
+    display: none;
+}
+
+// Remove default track styles
+track {
+    display: none;
+}
+
+// Remove default wbr styles
+wbr {
+    display: none;
+}
+
+// Remove default ruby styles
+ruby {
+    display: inline;
+}
+
+// Remove default rt styles
+rt {
+    display: none;
+}
+
+// Remove default rp styles
+rp {
+    display: none;
+}
+
+// Remove default bdi styles
+bdi {
+    unicode-bidi: isolate;
+}
+
+// Remove default bdo styles
+bdo {
+    unicode-bidi: bidi-override;
+}
+
+// Remove default mark styles
+mark {
+    background: transparent;
+    color: inherit;
+}
+
+// Remove default small styles
+small {
+    font-size: inherit;
+}
+
+// Remove default sub styles
+sub {
+    vertical-align: baseline;
+}
+
+// Remove default sup styles
+sup {
+    vertical-align: baseline;
+}
+
+// Remove default code styles
+code {
+    font-family: inherit;
+}
+
+// Remove default kbd styles
+kbd {
+    font-family: inherit;
+}
+
+// Remove default samp styles
+samp {
+    font-family: inherit;
+}
+
+// Remove default var styles
+var {
+    font-style: inherit;
+}
+
+// Remove default dfn styles
+dfn {
+    font-style: inherit;
+}
+
+// Remove default em styles
+em {
+    font-style: inherit;
+}
+
+// Remove default i styles
+i {
+    font-style: inherit;
+}
+
+// Remove default strong styles
+strong {
+    font-weight: inherit;
+}
+
+// Remove default b styles
+b {
+    font-weight: inherit;
+}
+
+// Remove default u styles
+u {
+    text-decoration: none;
+}
+
+// Remove default s styles
+s {
+    text-decoration: none;
+}
+
+// Remove default del styles
+del {
+    text-decoration: none;
+}
+
+// Remove default ins styles
+ins {
+    text-decoration: none;
+}
+
+// Remove default abbr styles
+abbr {
+    text-decoration: none;
+}
+
+// Remove default acronym styles
+acronym {
+    text-decoration: none;
+}
+
+// Remove default cite styles
+cite {
+    font-style: inherit;
+}
+
+// Remove default q styles
+q {
+    quotes: none;
+}
+
+// Remove default blockquote styles
+blockquote {
+    quotes: none;
+}
+
+// Remove default address styles
+address {
+    font-style: inherit;
+}
+
+// Remove default time styles
+time {
+    font-style: inherit;
+}
+
+// Remove default data styles
+data {
+    font-style: inherit;
+}
+
+// Remove default output styles
+output {
+    font-style: inherit;
+}
+
+// Remove default progress styles
+progress {
+    font-style: inherit;
+}
+
+// Remove default meter styles
+meter {
+    font-style: inherit;
+}
+
+// Remove default details styles
+details {
+    font-style: inherit;
+}
+
+// Remove default summary styles
+summary {
+    font-style: inherit;
+}
+
+// Remove default menu styles
+menu {
+    font-style: inherit;
+}
+
+// Remove default menuitem styles
+menuitem {
+    font-style: inherit;
+}
+
+// Remove default command styles
+command {
+    font-style: inherit;
+}
+
+// Remove default keygen styles
+keygen {
+    font-style: inherit;
+}
+
+// Remove default output styles
+output {
+    font-style: inherit;
+}
+
+// Remove default progress styles
+progress {
+    font-style: inherit;
+}
+
+// Remove default meter styles
+meter {
+    font-style: inherit;
+}
+
+// Remove default details styles
+details {
+    font-style: inherit;
+}
+
+// Remove default summary styles
+summary {
+    font-style: inherit;
+}
+
+// Remove default menu styles
+menu {
+    font-style: inherit;
+}
+
+// Remove default menuitem styles
+menuitem {
+    font-style: inherit;
+}
+
+// Remove default command styles
+command {
+    font-style: inherit;
+}
+
+// Remove default keygen styles
+keygen {
+    font-style: inherit;
+}

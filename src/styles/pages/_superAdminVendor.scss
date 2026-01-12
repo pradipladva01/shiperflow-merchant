@@ -1,0 +1,15 @@
+.super_admin_vendor {
+
+    .main-filters {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: $spacing-2xl;
+
+        .filter_buttons {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+    }
+}

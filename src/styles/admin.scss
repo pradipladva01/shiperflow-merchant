@@ -1,0 +1,115 @@
+// ===========================================
+// Main Admin SCSS File
+// ===========================================
+
+// Import variables first
+@import 'utils/variables';
+
+// Import ApexCharts CSS
+@import 'apexcharts/dist/apexcharts.css';
+
+// Import base styles
+@import 'base/reset';
+@import 'base/typography';
+
+// Import component styles
+@import 'components/sidebar';
+@import 'components/header';
+@import 'components/container';
+@import 'components/login';
+@import 'components/dashboard';
+@import 'components/table';
+@import 'components/settings';
+@import 'components/forms';
+@import 'components/utilities';
+@import 'components/button';
+@import 'components/input';
+@import 'components/fileUpload';
+@import 'components/alert';
+@import 'components/modal';
+@import 'components/productAlerts';
+@import 'components/kycPopup';
+@import 'components/sidebarDrawer';
+
+// Import page styles
+@import 'pages/vendorSetting';
+@import 'pages/vendorKyc';
+@import 'pages/vendorStoreSetting';
+@import 'pages/addProduct';
+@import 'pages/orderDetails';
+@import 'pages/vendorDashboard';
+@import 'pages/vendorPaymentsCommission';
+@import 'pages/vendorReport';
+@import 'pages/vendorBuyer';
+@import 'pages/bulkUpload';
+@import 'pages/superAdminVendor';
+@import 'pages/superAdminModeration';
+@import 'pages/superAdminAdvisorParticipant';
+@import 'pages/superAdminAnalytics';
+@import 'pages/qcForm';
+@import 'pages/vendorNotifications';
+@import 'pages/vendorMediaUpload';
+@import 'pages/ordercancellation';
+@import 'pages/channelSetup';
+
+.container_6cd0f4 {
+    width: 100% !important;
+    height: 100% !important;
+
+    svg {
+        path {
+            stroke: $primary-500;
+        }
+    }
+}
+
+// Full-screen Loader Styles
+.fullscreen-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: $bg-primary;
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+
+    .loader-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+}
+
+// React Toastify Responsive Styles
+@media (max-width: $breakpoint-md) {
+    .Toastify__toast {
+        min-height: 48px !important;
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .Toastify__toast-body {
+        padding: 0 !important;
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+    }
+
+    .Toastify__toast-container {
+        width: calc(100% - 32px) !important;
+        left: 16px !important;
+        right: 16px !important;
+        padding: 0 !important;
+    }
+
+    .Toastify__toast-container--top-right {
+        top: 16px !important;
+        right: 16px !important;
+        left: 16px !important;
+    }
+}

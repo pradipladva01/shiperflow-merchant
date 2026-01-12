@@ -1,0 +1,139 @@
+@import '../utils/variables';
+
+// Simple Buyer 404 Page Styles
+.vendor-404-container {
+    min-height: calc(100vh - 140px);
+    background: $bg-primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-lg;
+}
+
+.vendor-404-content {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+// Logo Section
+.vendor-404-logo {
+    margin-bottom: $spacing-xl;
+
+    .brand-name {
+        font-size: $font-4xl;
+        font-weight: $font-bold;
+        color: $primary-color;
+        margin: 0;
+    }
+}
+
+// Error Section
+.vendor-404-error {
+    .error-image-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .error-image {
+            max-width: 100%;
+            height: auto;
+            max-height: 400px;
+            width: auto;
+            object-fit: contain;
+        }
+    }
+
+    .error-number {
+        font-size: 80px;
+        font-weight: $font-bold;
+        color: $text-secondary;
+        margin-bottom: $spacing-lg;
+        line-height: 1;
+    }
+
+    .error-title {
+        font-size: $font-xl;
+        font-weight: $font-medium;
+        color: $text-primary;
+        margin-bottom: $spacing-md;
+    }
+
+    .error-description {
+        font-size: $font-base;
+        color: $text-secondary;
+        line-height: $leading-normal;
+        margin: 0;
+    }
+}
+
+// Action Buttons
+.vendor-404-actions {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-md;
+    margin-top: $spacing-xl;
+}
+
+// Responsive Design
+@media (max-width: $breakpoint-md) {
+    .vendor-404-container {
+        padding: $spacing-md;
+    }
+
+    .vendor-404-logo {
+        margin-bottom: $spacing-3xl;
+
+        .logo-image {
+            width: 50px;
+            height: 50px;
+        }
+
+        .brand-name {
+            font-size: $font-xl;
+        }
+    }
+
+    .vendor-404-error {
+        margin-bottom: $spacing-3xl;
+
+        .error-image-wrapper {
+            margin-bottom: $spacing-lg;
+
+            .error-image {
+                max-height: 300px;
+            }
+        }
+
+        .error-number {
+            font-size: 60px;
+        }
+
+        .error-title {
+            font-size: $font-lg;
+        }
+
+        .error-description {
+            font-size: $font-sm;
+        }
+    }
+
+    .vendor-404-actions {
+
+        .btn-primary,
+        .btn-secondary {
+            padding: $spacing-sm $spacing-lg;
+            font-size: $font-sm;
+        }
+    }
+}
+
+@media (max-width: $breakpoint-sm) {
+    .vendor-404-actions {
+
+        .btn-primary,
+        .btn-secondary {
+            width: 100%;
+        }
+    }
+}

@@ -1,0 +1,253 @@
+@import '../utils/variables';
+
+.channel_form_section {
+
+    .channel_form_wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $spacing-xl;
+
+        @media (max-width: 1024px) {
+            grid-template-columns: 1fr;
+        }
+
+        .integration_steps_section {
+            background: $bg-primary;
+            border-radius: $radius-lg;
+            padding: $spacing-xl;
+            border: 1px solid $border-primary;
+            height: fit-content;
+
+            .steps_header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: $spacing-md;
+                cursor: pointer;
+                padding-bottom: $spacing-sm;
+
+                h3 {
+                    font-size: $font-base;
+                    font-weight: $font-semibold;
+                    color: $text-primary;
+                    margin: 0;
+                }
+
+                .expand_icon {
+                    transition: transform 0.3s ease;
+                    color: $text-secondary;
+
+                    &.expanded {
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+
+            .steps_content {
+                .step_item {
+                    display: flex;
+                    gap: $spacing-md;
+                    margin-bottom: $spacing-md;
+                    padding-bottom: $spacing-md;
+
+                    &:last-child {
+                        margin-bottom: 0;
+                        padding-bottom: 0;
+                        border-bottom: none;
+                    }
+
+                    &:not(:last-child) {
+                        border-bottom: 1px solid $border-primary;
+                    }
+
+                    .step_number {
+                        flex-shrink: 0;
+                        width: 24px;
+                        height: 24px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: $bg-secondary;
+                        color: $text-primary;
+                        border-radius: 50%;
+                        font-size: $font-xs;
+                        font-weight: $font-semibold;
+                        border: 1px solid $border-primary;
+                    }
+
+                    .step_content {
+                        flex: 1;
+
+                        .step_text {
+                            font-size: $font-sm;
+                            color: $text-primary;
+                            line-height: 1.6;
+                            margin-bottom: 0;
+                        }
+
+                        .step_subtext {
+                            font-size: $font-xs;
+                            color: $text-secondary;
+                            margin-top: $spacing-xs;
+                            padding-left: 0;
+                            line-height: 1.5;
+
+                            strong {
+                                color: $text-primary;
+                                font-weight: $font-semibold;
+                            }
+
+                            ul {
+                                margin: $spacing-xs 0 0 0;
+                                padding-left: $spacing-lg;
+
+                                li {
+                                    margin-bottom: $spacing-xs;
+                                    line-height: 1.5;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .channel_form_container {
+            background: $bg-primary;
+            border-radius: $radius-lg;
+            padding: $spacing-xl;
+            border: 1px solid $border-primary;
+
+            .channel_form {
+                .form_section {
+                    margin-bottom: $spacing-2xl;
+
+                    &:last-of-type {
+                        margin-bottom: $spacing-xl;
+                    }
+
+                    h3 {
+                        font-size: $font-lg;
+                        font-weight: $font-semibold;
+                        color: $text-primary;
+                        margin: 0 0 $spacing-lg 0;
+                    }
+
+                    .form_group {
+                        margin-bottom: $spacing-lg;
+
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+
+                        .logo_preview_container {
+                            margin-top: $spacing-md;
+                            display: flex;
+                            align-items: center;
+                            gap: $spacing-md;
+
+                            .logo_preview_image {
+                                width: 100px;
+                                height: 100px;
+                                object-fit: contain;
+                                border: 1px solid $border-secondary;
+                                border-radius: $radius-md;
+                                padding: $spacing-xs;
+                                background: $bg-secondary;
+                            }
+
+                            .remove_logo_button {
+                                align-self: flex-start;
+                            }
+                        }
+                    }
+                }
+
+                .form_actions {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: $spacing-md;
+                }
+            }
+        }
+    }
+
+}
+
+// Channel table styles
+.channel_name,
+.channel_uid {
+    font-size: $font-sm;
+    color: $text-primary;
+    font-weight: $font-medium;
+}
+
+.channel_logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .channel_logo_image {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        border-radius: $radius-sm;
+        border: 1px solid $border-secondary;
+        padding: $spacing-xs;
+        background: $bg-secondary;
+    }
+
+    .channel_logo_placeholder {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px dashed $border-secondary;
+        border-radius: $radius-sm;
+        font-size: $font-xs;
+        color: $text-secondary;
+        background: $bg-secondary;
+    }
+}
+
+.active_checkbox_wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .form-check-input {
+        cursor: pointer;
+    }
+}
+
+.action_cell {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    .edit_button {
+        min-width: auto;
+        padding: $spacing-xs $spacing-md;
+        font-size: $font-sm;
+    }
+}
+
+.page_loading_wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+
+    .loading_container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $spacing-lg;
+
+        .loading_text {
+            font-size: $font-base;
+            color: $text-secondary;
+        }
+    }
+}

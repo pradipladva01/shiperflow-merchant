@@ -1,0 +1,55 @@
+@import '../utils/variables';
+
+
+
+.filter_main_container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-lg;
+}
+
+// Search Bar Styles
+.search_input_wrapper {
+    position: relative;
+    max-width: 400px;
+    width: 100%;
+
+    .search_icon {
+        position: absolute;
+        left: $spacing-md;
+        color: $gray-400;
+        z-index: 1;
+    }
+
+    .search_input {
+        width: 100%;
+        padding: $spacing-md $spacing-md $spacing-md 44px;
+        border: 1px solid $border-primary;
+    }
+}
+
+.bulk_actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-md;
+    z-index: 11;
+    position: relative;
+
+    .option_select {
+        width: 210px;
+    }
+
+    .selected_count {
+        font-size: $font-sm;
+        color: $text-secondary;
+    }
+
+    .bulk_right {
+        display: flex;
+        align-items: center;
+        gap: $spacing-md;
+    }
+}

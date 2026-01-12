@@ -1,0 +1,49 @@
+@import '../utils/variables';
+
+// Container Component
+.container_main {
+    position: relative;
+    padding-top: $header-height;
+    margin-left: $sidebar-width;
+    transition: all $transition-normal;
+
+    &.active {
+        margin-left: $sidebar-width-collapsed;
+    }
+
+    .warning_message {
+        background-color: $warning-50;
+        border: 1px solid $warning-200;
+        border-radius: $radius-md;
+        padding: $spacing-md;
+        position: fixed;
+        top: 0%;
+        left: 50%;
+        transform: translate(-35%, 20%);
+        z-index: 2000;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .content {
+        padding: 30px;
+    }
+}
+
+@media (max-width: $breakpoint-lg) {
+    .container_main {
+        margin-left: 0;
+
+        .content {
+            padding: $spacing-lg;
+        }
+    }
+}
+
+@media (max-width: $breakpoint-sm) {
+    .container_main {
+        padding-bottom: 100px;
+    }
+}

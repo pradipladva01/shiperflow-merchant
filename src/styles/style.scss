@@ -1,0 +1,56 @@
+// ===========================================
+// Main Style SCSS File
+// ===========================================
+
+// Import variables first
+@import 'utils/variables';
+
+// Import base styles
+@import 'base/reset';
+@import 'base/typography';
+
+// Import component styles
+@import 'components/button';
+@import 'components/input';
+@import 'components/alert';
+@import 'components/login';
+@import 'components/utilities';
+@import 'components/badge';
+@import 'components/dashboard';
+@import 'components/product-dashboard';
+@import 'components/productAlerts';
+@import 'components/footer';
+@import 'components/globalSearch';
+
+// Import page styles
+@import 'pages/vendorSetting';
+@import 'pages/vendorKyc';
+@import 'pages/vendorStoreSetting';
+@import 'pages/vendorDashboard';
+@import 'pages/addProduct';
+@import 'pages/vendorPaymentsCommission';
+@import 'pages/vendorReport';
+@import 'pages/vendorBuyer';
+@import 'pages/bulkUpload';
+@import 'pages/vendorSearch';
+@import 'pages/vendor404';
+@import 'pages/vendorFindAdvisor';
+@import 'pages/vendorAdvisorProfile';
+@import 'pages/vendorAdminMessages';
+@import 'pages/vendorMyBookings';
+@import 'pages/vendorMySessions';
+@import 'pages/vendorServiceProviders';
+@import 'pages/ordercancellation';
+
+// Import admin styles
+@import 'admin';
+
+// Global react-select dropdown fix
+.react-select__menu {
+    z-index: 99999 !important;
+    position: absolute !important;
+}
+
+.go1141946668 {
+    z-index: 99999 !important;
+}

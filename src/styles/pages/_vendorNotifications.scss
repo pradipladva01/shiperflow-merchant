@@ -1,0 +1,374 @@
+.vendor-notifications-page {
+    max-width: 900px;
+    margin: 0 auto;
+
+    .notification-page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-3xl;
+        padding: $spacing-xl;
+        background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+        border-radius: $radius-xl;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+        .page_header {
+            display: flex;
+            align-items: center;
+            gap: $spacing-lg;
+            margin: 0;
+
+            h1 {
+                font-size: $font-xl;
+                font-weight: $font-bold;
+                color: $text-primary;
+                margin-bottom: 0;
+            }
+
+            .notification-count-badge {
+                display: inline-flex;
+                align-items: center;
+                padding: $spacing-xs $spacing-lg;
+                background: $primary-50;
+                color: $primary-600;
+                border-radius: $radius-2xl;
+                font-size: $font-sm;
+                font-weight: $font-semibold;
+                border: 1px solid $primary-100;
+                animation: pulse 2s infinite;
+            }
+        }
+
+        .btn-mark-all-read {
+            padding: $spacing-sm $spacing-xl;
+        }
+    }
+
+    // Content Section
+    .notification-page-content {
+        .table_loading_wrapper {
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        .notification-loading-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: $spacing-5xl;
+            gap: $spacing-xl;
+
+            .loading-spinner {
+                width: 50px;
+                height: 50px;
+                border: 4px solid $gray-200;
+                border-top-color: $primary-color;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+
+            p {
+                color: $text-secondary;
+                font-size: $font-base;
+            }
+        }
+
+        .no-notifications-state {
+            text-align: center;
+            padding: $spacing-5xl;
+            background: $bg-secondary;
+            border-radius: $radius-xl;
+            border: 2px dashed $border-primary;
+
+            .empty-icon {
+                font-size: 64px;
+                margin-bottom: $spacing-lg;
+                opacity: 0.5;
+            }
+
+            h3 {
+                margin: 0 0 $spacing-md 0;
+                font-size: $font-xl;
+                font-weight: $font-semibold;
+                color: $text-primary;
+            }
+
+            p {
+                margin: 0;
+                color: $text-secondary;
+                font-size: $font-base;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        .notification-list-page {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing-3xl;
+
+            .notification-date-section {
+                .date-divider {
+                    position: relative;
+                    margin-bottom: $spacing-xl;
+                    text-align: center;
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: 50%;
+                        left: 0;
+                        right: 0;
+                        height: 1px;
+                        background: linear-gradient(to right,
+                                transparent 0%,
+                                $border-primary 50%,
+                                transparent 100%);
+                    }
+
+                    .date-label {
+                        position: relative;
+                        display: inline-block;
+                        padding: $spacing-sm $spacing-xl;
+                        background: $bg-primary;
+                        color: $text-secondary;
+                        font-size: $font-sm;
+                        font-weight: $font-semibold;
+                        letter-spacing: 0.5px;
+                        text-transform: uppercase;
+                    }
+                }
+
+                .notification-items {
+                    display: flex;
+                    flex-direction: column;
+                    gap: $spacing-md;
+
+                    .notification-card {
+                        background: $bg-primary;
+                        border: 1.5px solid $border-light;
+                        border-radius: $radius-lg;
+                        padding: $spacing-lg;
+                        cursor: pointer;
+                        transition: all $transition-normal;
+                        display: flex;
+                        gap: $spacing-md;
+                        position: relative;
+                        box-shadow: $shadow-sm;
+
+                        &:hover {
+                            border-color: $primary-200;
+                            box-shadow: $shadow-md;
+                            transform: translateY(-2px);
+                        }
+
+                        &.unread {
+                            background: linear-gradient(135deg, $primary-50 0%, #ffffff 100%);
+                            border-color: $primary-200;
+                            border-left: 4px solid $primary-500;
+
+                            &::before {
+                                content: '';
+                                position: absolute;
+                                left: -1.5px;
+                                top: 0;
+                                bottom: 0;
+                                width: 4px;
+                                background: $primary-500;
+                                border-radius: $radius-sm 0 0 $radius-sm;
+                            }
+
+                            .notification-title {
+                                font-weight: $font-bold;
+                                color: $text-primary;
+                            }
+                        }
+
+                        &.read {
+                            background: $bg-primary;
+                            opacity: 0.85;
+                            cursor: default;
+
+                            .unread-dot {
+                                display: none;
+                            }
+
+                            &:hover {
+                                border-color: $border-light;
+                                box-shadow: $shadow-sm;
+                                transform: none;
+                            }
+                        }
+
+                        .notification-indicator {
+                            flex-shrink: 0;
+                            display: flex;
+                            align-items: flex-start;
+                            padding-top: 4px;
+
+                            .unread-dot {
+                                width: 10px;
+                                height: 10px;
+                                background: $primary-500;
+                                border-radius: 50%;
+                                display: block;
+                                animation: pulse-dot 2s ease-in-out infinite;
+                            }
+                        }
+
+                        .notification-body {
+                            flex: 1;
+                            min-width: 0;
+
+                            .notification-header {
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: flex-start;
+                                gap: $spacing-md;
+                                margin-bottom: $spacing-sm;
+
+                                .notification-title {
+                                    flex: 1;
+                                    margin: 0;
+                                    font-size: $font-base;
+                                    font-weight: $font-semibold;
+                                    color: $text-primary;
+                                    line-height: 1.4;
+                                    word-wrap: break-word;
+                                }
+
+                                .notification-time {
+                                    flex-shrink: 0;
+                                    font-size: $font-xs;
+                                    color: $text-muted;
+                                    font-weight: $font-medium;
+                                    white-space: nowrap;
+                                }
+                            }
+
+                            .notification-message {
+                                margin: 0;
+                                font-size: $font-sm;
+                                color: $text-secondary;
+                                line-height: 1.6;
+                                word-wrap: break-word;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .notification-load-more {
+                padding: $spacing-xl;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100px;
+
+                .loading-more-indicator {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: $spacing-md;
+
+                    .loading-spinner-small {
+                        width: 30px;
+                        height: 30px;
+                        border: 3px solid $gray-200;
+                        border-top-color: $primary-color;
+                        border-radius: 50%;
+                        animation: spin 1s linear infinite;
+                    }
+
+                    p {
+                        color: $text-secondary;
+                        font-size: $font-sm;
+                        margin: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Animations
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(0.9);
+    }
+}
+
+// Responsive styles
+@media (max-width: $breakpoint-md) {
+    .vendor-notifications-page {
+        padding: $spacing-lg;
+
+        .notification-page-header {
+            flex-direction: column;
+            gap: $spacing-lg;
+            align-items: flex-start;
+
+            .header-left {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+
+                h2 {
+                    font-size: $font-xl;
+                }
+            }
+
+            .btn-mark-all-read {
+                width: 100%;
+            }
+        }
+
+        .notification-page-content {
+            .notification-list-page {
+                .notification-date-section {
+                    .notification-items {
+                        .notification-card {
+                            .notification-body {
+                                .notification-header {
+                                    flex-direction: column;
+                                    gap: $spacing-xs;
+
+                                    .notification-time {
+                                        align-self: flex-start;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

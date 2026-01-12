@@ -1,0 +1,1055 @@
+@import '../utils/variables';
+
+// Form Components
+
+// Filter Section
+.filter_section {
+    margin-bottom: $spacing-xl;
+
+    .input_container_main {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: $spacing-xl;
+
+        .input_main {
+            position: relative;
+
+            h6 {
+                font-size: $font-lg;
+                color: $text-muted;
+            }
+
+            input {
+                width: 100%;
+                padding: 10px $spacing-xl;
+                background-color: $bg-primary;
+                border: 1px solid rgb(190, 200, 208);
+                color: $text-muted;
+                border-radius: $radius-lg;
+
+                &:focus {
+                    outline: none;
+                }
+            }
+
+            .quick_select_dropdown {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background-color: $bg-primary;
+                border: 1px solid rgb(190, 200, 208);
+                border-radius: $radius-lg;
+                width: 100%;
+                z-index: $z-dropdown;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+
+                ul {
+                    list-style: none;
+                    margin: 0;
+                    padding: 10px;
+
+                    li {
+                        padding: 8px 12px;
+                        cursor: pointer;
+
+                        &:hover {
+                            background-color: $black-100;
+                        }
+                    }
+                }
+            }
+        }
+
+        .filter_buttons {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+
+            button {
+                background-color: rgba(59, 130, 246, 0.125);
+                color: rgb(59, 130, 246);
+                padding: 10px $spacing-xl;
+                border-radius: 10px;
+            }
+        }
+
+        .option_select {
+            z-index: 2;
+
+            .css-13cymwt-control,
+            .css-t3ipsp-control {
+                height: 46px;
+                box-shadow: none;
+                border-color: rgb(190, 200, 208);
+                border-radius: $radius-lg;
+
+                &:hover {
+                    border-color: rgb(190, 200, 208);
+                }
+
+                .css-hlgwow {
+                    padding: 0 $spacing-xl;
+
+                    .css-1jqq78o-placeholder {
+                        color: $text-muted;
+                        margin: 0;
+                    }
+
+                    .css-19bb58m {
+                        margin: 0;
+                    }
+                }
+
+                .css-1wy0on6 {
+                    .css-1u9des2-indicatorSeparator {
+                        display: none;
+                    }
+                }
+
+                .css-1dyz3mf {
+                    flex-wrap: nowrap;
+                }
+            }
+        }
+    }
+}
+
+// Shopify Section
+.shopify_section {
+    .page_header {
+        flex-direction: column;
+        gap: 10px;
+
+        p {
+            color: $text-muted;
+        }
+    }
+
+    .shopify_store {
+        padding: $spacing-xl;
+        border: 1px solid $border-primary;
+        border-radius: $radius-2xl;
+        background-color: $bg-primary;
+
+        h5 {
+            color: $text-primary;
+            margin-bottom: 5px;
+            font-size: 22px;
+        }
+
+        p {
+            color: $text-muted;
+            margin: 0;
+            font-size: $font-sm;
+        }
+
+        .shopify_url_main {
+            margin-top: $spacing-xl;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+
+            input {
+                width: 300px;
+                padding: 10px $spacing-xl;
+                background-color: $bg-primary;
+                border: 1px solid rgb(190, 200, 208);
+                color: $text-muted;
+                border-radius: 10px;
+
+                &::-moz-placeholder {
+                    color: $text-muted;
+                }
+
+                &::placeholder {
+                    color: $text-muted;
+                }
+
+                &:focus {
+                    outline: none;
+                    box-shadow: none;
+                }
+            }
+
+            .connect_btn {
+                padding: 10px $spacing-xl;
+                background-color: $text-primary;
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-weight: $font-medium;
+                cursor: pointer;
+            }
+        }
+
+        .secure_connection {
+            margin-top: $spacing-xl;
+            padding: $spacing-xl;
+            display: flex;
+            align-items: self-start;
+            gap: 10px;
+            border: 1px solid $border-primary;
+            border-radius: $radius-2xl;
+            background-color: $bg-primary;
+
+            .icon svg {
+                stroke: rgb(44, 168, 127);
+            }
+
+            .secure_content {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+
+                h6 {
+                    color: $text-primary;
+                    margin: 0;
+                    font-size: $font-lg;
+                }
+
+                p {
+                    color: $text-muted;
+                    margin: 0;
+                    font-size: $font-sm;
+                }
+            }
+        }
+    }
+}
+
+// Shipping Charge Section
+.shipping_charge_section {
+    .page_header {
+        gap: 10px;
+
+        .export_button {
+            padding: 10px $spacing-xl;
+            border: 1px solid $black-100;
+            border-radius: 0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .refresh_button {
+            background-color: $text-primary;
+            padding: 10px $spacing-xl;
+            color: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    }
+
+    .shipping_charge_main {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $spacing-xl;
+        margin-bottom: $spacing-xl;
+
+        .shipping_card {
+            padding: 25px;
+            border-radius: $radius-2xl;
+            border: 1px solid $border-primary;
+            background-color: $bg-primary;
+
+            h6 {
+                margin-bottom: 10px;
+                color: $text-primary;
+            }
+
+            p {
+                margin: 0;
+                font-size: $font-xl;
+                font-weight: $font-medium;
+            }
+        }
+    }
+
+    .shipping_charge_table {
+        background: $bg-primary;
+        border-radius: 10px;
+        border: 1px solid $border-primary;
+        padding: $spacing-xl;
+
+        h5 {
+            font-size: $font-2xl;
+            font-weight: $font-semibold;
+            margin-bottom: $spacing-xl;
+        }
+
+        .search_input {
+            border: 1px solid $black-200;
+            height: 50px;
+            color: $text-primary;
+            font-size: $font-sm;
+            border-radius: $radius-lg;
+            padding: 0 $spacing-xl;
+            margin-bottom: $spacing-xl;
+            width: 400px;
+
+            &:focus {
+                outline: none;
+                box-shadow: none;
+            }
+        }
+
+        .tab_header {
+            .nav_tabs {
+                display: flex;
+                overflow-x: auto;
+                list-style: none;
+                border-bottom: 1px solid #dee2e6;
+                margin-bottom: $spacing-lg;
+                padding-left: 0;
+
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+
+                li {
+                    .tab_btn {
+                        background: none;
+                        border: none;
+                        padding: 12px $spacing-xl;
+                        font-size: $font-sm;
+                        font-weight: $font-medium;
+                        color: #6c757d;
+                        border-bottom: 2px solid transparent;
+                        cursor: pointer;
+                        white-space: nowrap;
+                        border-radius: 0;
+                        transition: all $transition-normal;
+
+                        .tab_count {
+                            background-color: $black-50;
+                            color: $text-primary;
+                            padding: 2px 8px;
+                            border-radius: $radius-2xl;
+                            font-size: $font-xs;
+                            margin-left: 8px;
+                            font-weight: $font-medium;
+                        }
+
+                        &.active {
+                            color: #0d6efd;
+                            border-color: #0d6efd;
+
+                            .tab_count {
+                                background: rgba(13, 110, 253, 0.1254901961);
+                                color: #0d6efd;
+                            }
+                        }
+
+                        &:hover {
+                            border-color: #adb5bd;
+                        }
+                    }
+                }
+            }
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+
+            .order_table_wrapper {
+                max-height: calc(100vh - 400px);
+                overflow-y: auto;
+                border: 1px solid #ddd;
+                border-radius: $radius-lg;
+
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+
+                .order_table {
+                    width: 100%;
+                    border-collapse: collapse;
+
+                    thead {
+                        background: $bg-secondary;
+                    }
+
+                    th,
+                    td {
+                        padding: 12px;
+                        font-size: $font-sm;
+                        text-align: left;
+                        border-bottom: 1px solid #dee2e6;
+                        white-space: nowrap;
+                        min-width: 170px;
+
+                        &:first-child {
+                            text-align: center;
+                            font-weight: $font-medium;
+                        }
+
+                        a {
+                            text-decoration: none;
+                        }
+
+                        .download_button {
+                            width: 30px;
+                            height: 30px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            cursor: pointer;
+
+                            .form-check-input {
+                                margin: 0;
+                                width: 18px;
+                                height: 18px;
+                                border: 1px solid rgb(190, 200, 208);
+                                border-radius: 5px;
+
+                                &:focus {
+                                    outline: none;
+                                    box-shadow: none;
+                                    border-color: rgb(190, 200, 208);
+                                }
+
+                                &:checked {
+                                    background-color: rgb(59, 130, 246);
+                                    border-color: rgb(59, 130, 246);
+                                }
+                            }
+                        }
+
+                        .resolve_button {
+                            padding: 5px 10px;
+                            border-radius: 10px;
+                            background-color: rgba(37, 99, 235, 0.0823529412);
+                            color: #2563eb;
+                            border: 1px solid #2563eb;
+                            display: flex;
+                            align-items: center;
+                            gap: 5px;
+
+                            &.pay_button {
+                                background-color: rgba(44, 168, 127, 0.125);
+                                color: rgb(44, 168, 127);
+                                border: 1px solid rgb(44, 168, 127);
+                            }
+
+                            &.adjust_button {
+                                background-color: rgba(249, 115, 22, 0.0823529412);
+                                color: #f97316;
+                                border: 1px solid #f97316;
+                            }
+                        }
+
+                        .view_button {
+                            padding: 5px $spacing-xl;
+                            border-radius: 10px;
+                            background-color: $black-100;
+                            color: black;
+                        }
+
+                        .ndr_badge {
+                            padding: 5px 10px;
+                            border-radius: 5px;
+                            background-color: rgba(154, 52, 18, 0.062745098);
+                            color: #9a3412;
+                        }
+
+                        .order_id {
+                            font-weight: $font-medium;
+                        }
+
+                        .status_badge {
+                            padding: 5px 10px;
+                            border-radius: 5px;
+                            background-color: rgba(59, 130, 246, 0.125);
+                            color: rgb(59, 130, 246);
+                            border: 1px solid rgb(59, 130, 246);
+
+                            &.pending {
+                                background-color: rgba(250, 204, 21, 0.125);
+                                color: #854d0e;
+                                border: 1px solid rgb(250, 204, 21);
+                            }
+                        }
+
+                        .action_column {
+                            text-align: center;
+
+                            .action_buttons {
+                                display: flex;
+                                justify-content: center;
+                                gap: 5px;
+                                align-items: center;
+
+                                .ripple-button {
+                                    border-radius: 10px;
+
+                                    &:hover {
+                                        background-color: rgb(245, 190, 190);
+                                    }
+
+                                    svg {
+                                        width: 20px;
+                                        height: 20px;
+                                    }
+                                }
+
+                                .download_btn:hover {
+                                    background-color: $black-50;
+                                }
+                            }
+                        }
+                    }
+
+                    tr:hover {
+                        background-color: #f1f3f5;
+                    }
+                }
+            }
+        }
+
+        .pagination_container {
+            display: flex;
+            gap: $spacing-xl;
+            justify-content: end;
+            align-items: center;
+            padding-top: $spacing-xl;
+
+            .pagination_info {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                .page_inf {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+
+                    h6 {
+                        color: $text-primary;
+                        margin: 0;
+                    }
+
+                    .custom-select {
+                        position: relative;
+                        display: inline-block;
+                        font-size: $font-sm;
+                        color: $text-muted;
+                        cursor: pointer;
+
+                        .selected-value {
+                            border: 1px solid $border-primary;
+                            padding: 6px 12px;
+                            border-radius: $radius-sm;
+                            background-color: $bg-primary;
+                            min-width: 80px;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+
+                            .arrow {
+                                margin-left: 8px;
+
+                                svg {
+                                    width: 16px;
+                                }
+                            }
+                        }
+
+                        .select-options {
+                            position: absolute;
+                            top: 110%;
+                            left: 0;
+                            margin-top: 4px;
+                            background-color: $bg-primary;
+                            border: 1px solid $border-primary;
+                            border-radius: $radius-sm;
+                            width: 100%;
+                            z-index: $z-dropdown;
+                            list-style: none;
+                            padding: 0;
+                            margin: 0;
+
+                            li {
+                                padding: 8px 12px;
+
+                                &:hover {
+                                    background-color: $black-100;
+                                }
+
+                                &.active {
+                                    background-color: $black-50;
+                                    font-weight: $font-semibold;
+                                }
+                            }
+                        }
+
+                        .select-options.drop-up {
+                            top: auto;
+                            bottom: 110%;
+                            margin-top: 0;
+                            margin-bottom: 4px;
+                        }
+                    }
+                }
+
+                .row_count {
+                    font-size: $font-sm;
+                    color: $text-muted;
+                }
+
+                .pagination_controls {
+                    display: flex;
+                    gap: 10px;
+
+                    button {
+                        width: 35px;
+                        height: 35px;
+                        border-radius: $radius-lg;
+                        background-color: $bg-tertiary;
+
+                        svg {
+                            width: 20px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .merchant_information {
+        display: flex;
+        gap: $spacing-xl;
+
+        .merchant_left,
+        .merchant_right {
+            background: $bg-primary;
+            border-radius: 10px;
+            border: 1px solid $border-primary;
+            padding: $spacing-xl;
+            width: 50%;
+
+            h5 {
+                font-size: $font-2xl;
+                color: $text-primary;
+                margin-bottom: $spacing-xl;
+            }
+
+            .main {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                border-bottom: 1px solid $border-primary;
+                padding-block: 10px;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                h4 {
+                    font-size: $font-xl;
+                }
+
+                .merchant_details {
+                    display: flex;
+                    gap: 5px;
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+
+                    h6 {
+                        margin: 0;
+                        font-size: $font-lg;
+                        color: $text-muted;
+                        width: 50%;
+                    }
+
+                    p {
+                        margin: 0;
+                        color: $text-primary;
+                        width: 50%;
+                        font-weight: $font-medium;
+                    }
+                }
+            }
+
+            .update_payout_cycle_button {
+                padding: 6px 10px;
+                border: none;
+                border-radius: $radius-md;
+                cursor: pointer;
+                font-weight: $font-medium;
+                font-size: $font-sm;
+                background: #f3f3f3;
+                color: #333;
+                margin-top: 10px;
+                margin-left: auto;
+                display: flex;
+            }
+
+            .payment_main {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: $spacing-xl;
+                border-bottom: 1px solid $border-primary;
+                padding-block: 10px;
+
+                .payment {
+                    h6 {
+                        margin-bottom: 5px;
+                        font-size: $font-lg;
+                        color: $text-muted;
+                    }
+
+                    p {
+                        margin: 0;
+                        color: rgb(22, 163, 74);
+                        font-weight: $font-semibold;
+                        font-size: 22px;
+                    }
+                }
+            }
+
+            .payment_main2 {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-top: $spacing-xl;
+
+                .status_badge {
+                    padding: 5px 10px;
+                    border-radius: 5px;
+                    background-color: rgba(250, 204, 21, 0.125);
+                    color: #854d0e;
+                    border: 1px solid rgb(250, 204, 21);
+                }
+
+                .btn_main {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+
+                    .ripple-button {
+                        padding: 5px 10px;
+                        border-radius: 10px;
+                        background-color: rgba(44, 168, 127, 0.125);
+                        color: rgb(44, 168, 127);
+                        border: 1px solid rgb(44, 168, 127);
+                        display: flex;
+                        align-items: center;
+                        gap: 5px;
+                    }
+
+                    .adjust_button {
+                        background-color: rgba(249, 115, 22, 0.0823529412);
+                        color: #f97316;
+                        border: 1px solid #f97316;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Country/State/City Select Styling
+.select-wrapper {
+    .stdropdown-container {
+        position: relative;
+
+        .stdropdown-input {
+            position: relative;
+
+            input {
+                width: 100%;
+            }
+
+            .stdropdown-tools {
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+
+                .stdropdown-tool {
+                    svg {
+                        width: 20px;
+                        display: flex;
+                    }
+                }
+            }
+        }
+
+        .stdropdown-menu {
+            width: 100%;
+            max-height: 200px;
+            overflow: scroll;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            position: absolute;
+            z-index: $z-dropdown;
+            background-color: $bg-primary;
+            border: 1px solid $border-primary;
+            border-radius: $radius-lg;
+            padding: 10px 20px;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            .stdropdown-item {
+                min-height: 30px;
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+// React Select Custom Styling
+.react-select-container {
+    .react-select__control {
+        height: 52px;
+        border: 1px solid $border-secondary;
+        border-radius: $radius-lg;
+        box-shadow: none;
+        transition: $transition-normal;
+
+        &:hover {
+            border-color: $border-secondary;
+        }
+
+        &--is-focused {
+            border-color: $brand-primary;
+            box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.1);
+        }
+
+        &--is-disabled {
+            background-color: #f9fafb;
+            border-color: #e5e7eb;
+            cursor: not-allowed;
+        }
+    }
+
+    .react-select__value-container {
+        padding: 0 $spacing-lg;
+        height: 52px;
+    }
+
+    .react-select__placeholder {
+        color: $text-muted;
+        font-size: $font-sm;
+    }
+
+    .react-select__single-value {
+        color: $text-primary;
+        font-size: $font-sm;
+        margin: 0;
+        padding: 0;
+    }
+
+    .react-select__input-container {
+        margin: 0;
+        padding: 0;
+        color: $text-primary;
+        font-size: $font-sm;
+        height: 52px;
+
+        .react-select__input {
+            display: block;
+
+            &:focus {
+                outline: none !important;
+                border-color: transparent !important;
+                box-shadow: none !important;
+            }
+        }
+    }
+
+    .react-select__indicator-separator {
+        background-color: $border-secondary;
+        display: none;
+    }
+
+    .react-select__dropdown-indicator {
+        color: $text-muted;
+
+        &:hover {
+            color: $text-primary;
+        }
+    }
+
+    .react-select__menu {
+        z-index: 1000;
+        border-radius: $radius-lg;
+        box-shadow: $shadow-lg;
+        border: 1px solid $border-primary;
+    }
+
+    .react-select__option {
+        font-size: $font-sm;
+        padding: $spacing-sm $spacing-lg;
+        cursor: pointer;
+        transition: $transition-fast;
+
+        &--is-focused {
+            background-color: #fef2f2;
+            color: $text-primary;
+        }
+
+        &--is-selected {
+            background-color: $brand-primary;
+            color: white;
+        }
+    }
+
+    .react-select__menu-list {
+        padding: $spacing-xs 0;
+    }
+}
+
+// Enhanced Form Styling
+.register_form {
+    .form_row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $spacing-lg;
+        margin-bottom: $spacing-xl;
+
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+            gap: $spacing-md;
+        }
+
+        .input_main {
+            margin-bottom: 0;
+        }
+    }
+
+    .input_main {
+        position: relative;
+        margin-bottom: $spacing-xl;
+
+        .input-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing-xs;
+
+            .input-label {
+                font-size: $font-sm;
+                font-weight: $font-semibold;
+                color: $text-secondary;
+                margin: 0;
+
+                .input-required {
+                    color: $error-color;
+                    margin-left: 2px;
+                }
+            }
+
+            .input-error-message {
+                font-size: $font-xs;
+                color: $error-color;
+                margin-top: $spacing-xs;
+                font-weight: $font-medium;
+                display: flex;
+                align-items: center;
+                gap: $spacing-xs;
+            }
+
+            // Error styles for react-select components
+            .option_select.error {
+
+                .css-13cymwt-control,
+                .css-t3ipsp-control,
+                .css-16xfy0z-control {
+                    border-color: $error-color !important;
+                    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+                }
+
+                .css-13cymwt-control:hover,
+                .css-t3ipsp-control:hover,
+                .css-16xfy0z-control:hover {
+                    border-color: $error-color !important;
+                }
+
+                .css-13cymwt-control:focus-within,
+                .css-t3ipsp-control:focus-within,
+                .css-16xfy0z-control:focus-within {
+                    border-color: $error-color !important;
+                    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+                }
+            }
+        }
+
+        .country-disabled {
+            .react-select__control--is-disabled {
+                background-color: #f9fafb;
+                border-color: #e5e7eb;
+                cursor: not-allowed;
+                opacity: 0.7;
+            }
+        }
+
+        .select-wrapper {
+            .react-select__control--is-disabled {
+                background-color: #f9fafb;
+                border-color: #e5e7eb;
+                cursor: not-allowed;
+                opacity: 0.7;
+            }
+        }
+    }
+
+    .error_message {
+        background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        border: 1px solid #fecaca;
+        color: #dc2626;
+        padding: $spacing-lg;
+        border-radius: $radius-lg;
+        margin-bottom: $spacing-lg;
+        font-size: $font-sm;
+        font-weight: $font-medium;
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        box-shadow: 0 2px 4px rgba(220, 38, 38, 0.1);
+    }
+
+    .submit_btn {
+        width: 100%;
+        margin-top: $spacing-lg;
+        padding: $spacing-lg;
+        background: linear-gradient(135deg, $brand-primary 0%, $persian-red-600 100%);
+        color: white;
+        border: none;
+        border-radius: $radius-lg;
+        font-weight: $font-semibold;
+        font-size: $font-base;
+        cursor: pointer;
+        transition: $transition-normal;
+        position: relative;
+        overflow: hidden;
+
+        &:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        &:disabled {
+            background: $primary-400;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+
+        .ripple-button__text {
+            position: relative;
+            z-index: 1;
+        }
+    }
+}

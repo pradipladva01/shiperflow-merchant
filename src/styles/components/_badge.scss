@@ -1,0 +1,688 @@
+@import '../utils/variables';
+
+// Badge Component
+.status_badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 5px 10px;
+    font-size: $font-xs;
+    font-weight: $font-medium;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: $radius-sm;
+    gap: $spacing-xs;
+    transition: all $transition-normal;
+    text-transform: capitalize;
+
+    // Size variants
+    &.small {
+        padding: 4px 8px;
+        font-size: $font-xs;
+    }
+
+    &.large {
+        padding: 8px 12px;
+        font-size: $font-sm;
+    }
+
+    // Color variants
+    &--default {
+        background-color: $bg-secondary;
+        color: $text-secondary;
+    }
+
+    &--primary {
+        background-color: $primary-color;
+        color: white;
+    }
+
+    &--secondary {
+        background-color: $secondary-color;
+        color: white;
+    }
+
+    &--success {
+        background-color: $success-color;
+        color: white;
+    }
+
+    &--warning {
+        background-color: $warning-color;
+        color: white;
+    }
+
+    &--danger {
+        background-color: $error-color;
+        color: white;
+    }
+
+    &--info {
+        background-color: $info-color;
+        color: white;
+    }
+
+    &--outline {
+        background-color: transparent;
+        border: 1px solid $border-primary;
+        color: $text-primary;
+
+        &.badge--primary {
+            border-color: $primary-color;
+            color: $primary-color;
+        }
+
+        &.badge--success {
+            border-color: $success-color;
+            color: $success-color;
+        }
+
+        &.badge--warning {
+            border-color: $warning-color;
+            color: $warning-color;
+        }
+
+        &.badge--danger {
+            border-color: $error-color;
+            color: $error-color;
+        }
+    }
+
+    &.status_badge--new {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--processing {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--upcoming {
+        background-color: $complementary-100;
+        color: $complementary-600;
+        border: 1px solid $complementary-500;
+    }
+
+    &.status_badge--in.progress {
+        background-color: $success-100;
+        color: $success-600;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--status-paid {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--confirmed {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--negotiating {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--quoted {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--pending {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--final {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--active {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--canceled {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--repeat {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--settled {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--closed {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--expired {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--draft {
+        background-color: $gray-100;
+        color: $gray-500;
+        border: 1px solid $gray-500;
+    }
+
+    &.status_badge--paused {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--cancelled {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--completed {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--failed {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--read {
+        background-color: $gray-100;
+        color: $gray-500;
+        border: 1px solid $gray-500;
+    }
+
+    &.status_badge--bestseller {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--high-returns {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.product-category {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--high {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--medium {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--status-vip {
+        background-color: #7c3aed10;
+        color: #7c3aed;
+        border: 1px solid #7c3aed;
+    }
+
+    &.status_badge--tag-vip {
+        background-color: #7c3aed10;
+        color: #7c3aed;
+        border: 1px solid #7c3aed;
+    }
+
+    &.status_badge--status-blocked {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--status-active {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--tag-regular {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--tag-large-orders {
+        background-color: $info-50;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--tag-premium {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--tag-high-volume {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--tag-fast-payment {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--payment {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_awaiting-payment {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--tag-risky {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--tag-payment-issues {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--tag-new {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--tag-potential {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--tag-default {
+        background-color: $gray-100;
+        color: $gray-500;
+        border: 1px solid $gray-500;
+    }
+
+    &.status_badge--tag-more {
+        background-color: $black-100;
+        color: $black-500;
+        border: 1px solid $black-500;
+    }
+
+    &.status_badge--payment-ontime {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--discount {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--payment-delayed {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--payment-overdue {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--message-info {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--message-warning {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--message-error {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--message-success {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--message-default {
+        background-color: $gray-100;
+        color: $gray-500;
+        border: 1px solid $gray-500;
+    }
+
+    &.status_badge--chat {
+        background-color: $primary-100;
+        color: $primary-500;
+        border: 1px solid $primary-500;
+    }
+
+    &.status_badge--announcement {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--status-settled {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--status-processing {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--status-pending {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--status-completed {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--dispatched {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--delivered {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--returns {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--prd-1 {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--prd-4 {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--approved {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--rejected {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--responded {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--converted {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    // Vendor specific status badges
+    &.status_badge--suspended {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--verified {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--in-progress {
+        background-color: $warning-100;
+        color: $warning-600;
+        border: 1px solid $warning-500;
+    }
+    &.status_badge--refunded {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+    &.status_badge--review {
+        background-color: $info-100;
+        color: $info-600;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--advisor_application {
+        background-color: $warning-100;
+        color: $warning-600;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--suspicious_activity {
+        background-color: $error-100;
+        color: $error-600;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--under_review {
+        background-color: $warning-100;
+        color: $warning-600;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--advisor {
+        background-color: $primary-100;
+        color: $primary-500;
+        border: 1px solid $primary-500;
+    }
+
+    &.status_badge--client {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--vendor_sessions {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--completed {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--popular {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--refunded {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--trending {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--returned {
+        background-color: $error-100;
+        color: $error-500;
+        border: 1px solid $error-500;
+    }
+
+    &.status_badge--shipped {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--status-default {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--payment {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_awaiting-payment {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--awaiting-payment {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--paid {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--online {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--under-review,
+    &.status_badge--wait {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    // Payment Mode Badges
+    &.status_badge--bank-transfer {
+        background-color: $info-100;
+        color: $info-500;
+        border: 1px solid $info-500;
+    }
+
+    &.status_badge--credit-card {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--debit-card {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+
+    &.status_badge--upi {
+        background-color: $complementary-100;
+        color: $complementary-600;
+        border: 1px solid $complementary-500;
+    }
+
+    &.status_badge--wallet {
+        background-color: $warning-100;
+        color: $warning-500;
+        border: 1px solid $warning-500;
+    }
+
+    &.status_badge--cash-on-delivery {
+        background-color: $gray-100;
+        color: $gray-500;
+        border: 1px solid $gray-500;
+    }
+
+    &.status_badge--online,
+    &.status_badge--cod {
+        background-color: $success-100;
+        color: $success-500;
+        border: 1px solid $success-500;
+    }
+}
